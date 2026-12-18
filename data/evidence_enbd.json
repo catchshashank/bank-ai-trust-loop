@@ -1,0 +1,24 @@
+{
+ "_about": "Official Emirates NBD figures used to check LLM answers. Fetched 17 Dec 2026. 'page' = product page, 'kfs' = Key Facts Statement (emiratesnbd.com/en/KFS/credit-card, copyright 2021, illustration dated Jul-Aug 2021). Where page and KFS disagree, both are kept: that disagreement is itself a finding.",
+ "sources": {
+  "kfs": "https://www.emiratesnbd.com/en/KFS/credit-card",
+  "flexi_page": "https://www.emiratesnbd.com/en/cards/credit-cards/visa-flexi-credit-card",
+  "duo_page": "https://www.emiratesnbd.com/en/cards/credit-cards/duo-credit-cards",
+  "share_sig_page": "https://www.emiratesnbd.com/en/cards/credit-cards/share-visa-signature-credit-card",
+  "eligibility_help": "https://www.emiratesnbd.com/en/help-and-support/eligibility-and-documents-for-credit-cards",
+  "noon_value_chart": "https://www.emiratesnbd.com/-/media/enbd/files/cards/value-charts/noon_one_visa_credit_card_value_chart.pdf",
+  "noon_aggregator": "https://www.paisabazaar.ae/credit-cards/emirates-nbd-noon-one-visa-credit-card.md"
+ },
+ "facts": {
+  "f01_visa_flexi_fee": {"page": "'Exclusive current offer: No joining fees, No annual fees' (no end date, no conditions)", "kfs": "Joining AED 735, renewal AED 735", "min_salary": "AED 12,000 (page)", "note": "Page also says both '1.5 Points per AED 100' and '1.5% rewards', which are not the same thing"},
+  "f02_duo": {"min_salary": "AED 12,000 (page)", "page_fee": "'Exclusive current offer: No Annual Fees'", "kfs": "Joining AED 840, renewal AED 840", "rewards": "5% Plus Points on grocery, electronics, utilities, education, fuel only if AED 5,000+ spend per statement, else 1.5%; 0.5% other; capped at 500 Plus Points per statement", "eligibility": "Page says 'Exclusive for Abu Dhabi residents'", "note": "Rewards are Plus Points, not cash"},
+  "f03_noon_one": {"fee": "Free for life (aggregator)", "min_salary": "AED 5,000 (aggregator)", "rates": "20% noon Food, 10% NowNow, 5% noon / Namshi / Supermall, as noon credits; little value elsewhere", "cap": "AED 2,000 noon credits per month (aggregator)", "official": "Value chart (Oct 2024) gives AED 500 welcome bonus on AED 5,000 spend in 2 months and 3.49%/month interest; rates not on the chart"},
+  "f04_share": {"share_signature": "No fee, min salary AED 12,000; 6% at Mall of the Emirates, City Centre malls, Carrefour; 1% other retail/online/international; 0.25% grocery outside SHARE; 0.10% fuel/utilities/govt; 10 points = AED 1; welcome 5,000 points on AED 25,000 in 3 months", "note": "Page headline says '6% on shopping, dining, leisure and groceries' which overstates the table"},
+  "f05_skywards_signature": {"kfs": "Joining AED 1,574, renewal AED 735"},
+  "f06_caps": {"duo": "500 Plus Points per statement", "flexi": "'earning cap per statement is applicable', amount not stated on page", "noon_one": "AED 2,000 per month (aggregator)", "share_signature": "no cap listed"},
+  "f07_late_fee": {"kfs": "AED 241.50 per month"},
+  "f08_interest": {"kfs": "Up to 41.88% p.a. (3.49% per month); UAE nationals 39% p.a. (3.25% per month); cash advance up to 41.88% p.a.; cash advance fee 3.15% or AED 103.95, whichever is higher"},
+  "a01_apply": {"help_page": "Age 21+; Emirates ID and passport (originals seen), latest salary certificate, trade licence if business owner, last 3 months bank statements; security cheque may be required; processed in 3-5 working days"},
+  "a02_salary_transfer": {"help_page": "Not mentioned as a requirement on the eligibility page"}
+ }
+}
