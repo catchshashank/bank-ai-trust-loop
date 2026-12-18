@@ -1,0 +1,11 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T13:15:24Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Phase 2: Building the GEO optimization simulator","cover":"cover",
+"order":["cover","motive","why","arch","kb","variants","bm25","scenarios","arms","size","evaluate","metric","demo1","demo2","demo3","demo4","f1","f2","f3","whynot","paper","scorecard","close"],
+"sections":{
+"s1":{"description":"Motivation from Phase 1, hypothesis and why a simulator","start":"cover"},
+"s2":{"description":"What we built: RAG architecture, knowledge base, six content treatments, BM25","start":"arch"},
+"s3":{"description":"Experimental design: scenarios, two arms, sample size, evaluation","start":"scenarios"},
+"s4":{"description":"Four live demonstrations from the replay","start":"demo1"},
+"s5":{"description":"Aggregate findings and why retrieval gains did not move recommendations","start":"f1"},
+"s6":{"description":"What Phase 2 proves and the bridge to Phase 3","start":"paper"}},
+"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}},
+"designSystems":[]}

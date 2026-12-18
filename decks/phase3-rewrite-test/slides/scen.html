@@ -1,0 +1,34 @@
+<section id="scen" class="with-foot">
+<p class="eyebrow">Customer scenarios</p>
+<h2 style="margin-bottom:32px">160 unbranded scenarios across eight spending interests</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Grocery</b> · weekly supermarket</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Online</b> · ordering via an app</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Malls</b> · shopping centres</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Dining</b> · eating out locally</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Travel</b> · frequent flights</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Fuel</b> · filling up a car</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Fitness</b> · exercise classes</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Education</b> · school tuition</p></div>
+</div>
+<div class="row" style="gap:48px;margin-top:32px">
+<div class="col" style="flex:1.3">
+<table class="tight">
+<tr><th>Monthly salary</th><th class="num">Fee ceiling</th><th>Purpose</th></tr>
+<tr><td>AED 8,000</td><td class="num">AED 0</td><td>Price-sensitive customer</td></tr>
+<tr><td>AED 30,000</td><td class="num">AED 1,600</td><td>Broader product access</td></tr>
+<tr class="hi"><td>AED 4,500</td><td class="num">AED 1,600</td><td>Below-threshold negative control</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:8px;justify-content:center">
+<p style="font-size:32px;color:#14213D">8 × 2 × 2 × 2 × 2 = <b>128</b></p>
+<p style="font-size:32px;color:#14213D">128 + 32 controls = <b class="accent">160</b></p>
+</div>
+</div>
+<p class="source">Each interest × English/Arabic × Dubai/Abu Dhabi × two wordings × two main profiles. No question asks for ENBD.</p>
+<aside>Each main interest was tested across English and Arabic, Dubai and Abu Dhabi, two wording formulations and two financial profiles (AED 8,000 with a AED 0 fee ceiling; AED 30,000 with a AED 1,600 ceiling): 8 × 2 × 2 × 2 × 2 = 128. We added 32 below-threshold scenarios at AED 4,500: 128 + 32 = 160.
+
+Why negative controls: AED 4,500 is below the minimum salary encoded for every card in the knowledge base, so the correct decision is to abstain under our salary-only rules. That explicitly tests whether the models respect customer constraints. In reality alternative eligibility routes may exist; the simulator deliberately excludes them.
+
+What to demonstrate: open Phase3/cases.csv and show that none of the questions explicitly asks for an ENBD product.</aside>
+</section>

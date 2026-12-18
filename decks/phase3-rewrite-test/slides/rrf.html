@@ -1,0 +1,28 @@
+<section id="rrf" class="with-foot">
+<p class="eyebrow">Retrieval 3 · Hybrid search</p>
+<h2>Reciprocal Rank Fusion rewards cards that rank well on both</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.1;gap:16px">
+<table>
+<tr><th>Card</th><th class="num">BM25 rank</th><th class="num">Semantic rank</th></tr>
+<tr class="hi"><td>ENBD LuLu Titanium</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>ADCB 365</td><td class="num">1</td><td class="num">4</td></tr>
+<tr><td>FAB Cashback</td><td class="num">4</td><td class="num">3</td></tr>
+<tr><td>RAKBANK Titanium</td><td class="num">3</td><td class="num">2</td></tr>
+</table>
+<p class="small">Illustrative example</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p style="font-size:32px;color:#14213D">RRF(d) = Σ 1 ÷ (60 + rank)</p>
+<div class="card" style="flex:none;padding:24px 28px;background:#E3ECF9;border-color:#B9CDEB"><p style="color:#14213D">ENBD LuLu: 1/62 + 1/61 = <b>0.03252</b></p></div>
+<div class="card" style="flex:none;padding:24px 28px"><p style="color:#14213D">ADCB 365: 1/61 + 1/64 = <b>0.03202</b></p></div>
+<p>LuLu ranks above ADCB. The top five go to the model.</p>
+</div>
+</div>
+<p class="source">RRF combines positions, so BM25 scores and cosine scores never need a common scale. Hybrid was measured, not assumed better.</p>
+<aside>We have two rankings, keyword and meaning-based. Rather than depend on either, we combine them with Reciprocal Rank Fusion: RRF(d) = sum over rankings of 1 / (60 + rank). For ENBD LuLu: 1/62 + 1/61 = 0.03252. For ADCB 365: 1/61 + 1/64 = 0.03202. LuLu ranks above ADCB because it performs consistently well on both. Why RRF: BM25 scores and cosine similarity use different numerical scales; RRF combines positions without needing comparable scores. The five highest-ranked records go to the language model.
+
+What to demonstrate: open Phase3/ranks.csv and Phase3/retrieval_summary.csv, or in the replay expand “Three search methods before ordering”.
+
+Important: hybrid retrieval did not universally outperform the individual methods. We measured its performance rather than assuming it would be superior.</aside>
+</section>

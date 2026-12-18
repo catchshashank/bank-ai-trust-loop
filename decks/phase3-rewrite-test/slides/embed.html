@@ -1,0 +1,25 @@
+<section id="embed" class="with-foot">
+<p class="eyebrow">Retrieval 2 · Semantic search</p>
+<h2>Embeddings place phrases with similar meaning close together</h2>
+<div class="row" style="gap:64px">
+<div class="card" style="flex:none;width:860px;height:560px;position:relative;padding:0;background:#FFFFFF">
+<div class="dot" style="left:300px;top:70px;background:#1F5FBF"></div><p class="dlbl" style="left:334px;top:66px">Grocery purchases</p>
+<div class="dot" style="left:420px;top:130px;background:#1F5FBF"></div><p class="dlbl" style="left:454px;top:126px">Weekly food shopping</p>
+<div class="dot" style="left:250px;top:170px;background:#1F5FBF"></div><p class="dlbl" style="left:284px;top:166px">Supermarket spending</p>
+<div class="dot" style="left:80px;top:290px;background:#E07A1F"></div><p class="dlbl" style="left:114px;top:286px">Airline rewards</p>
+<div class="dot" style="left:160px;top:350px;background:#E07A1F"></div><p class="dlbl" style="left:194px;top:346px">Frequent flights</p>
+<div class="dot" style="left:560px;top:420px;background:#14213D"></div><p class="dlbl" style="left:594px;top:416px">Gym membership</p>
+<div class="dot" style="left:500px;top:480px;background:#14213D"></div><p class="dlbl" style="left:534px;top:476px">Fitness classes</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p style="font-size:32px;color:#14213D">Similarity(A, B) = A · B ÷ (‖A‖ ‖B‖)</p>
+<p>Questions and card descriptions both become vectors; higher cosine similarity means closer meaning.</p>
+<div class="card" style="flex:none;padding:24px 28px"><p style="color:#14213D">“Save money when filling up my car” ↔ “Rewards on fuel purchases”</p></div>
+<p class="small">Model: OpenAI text-embedding-3-small</p>
+</div>
+</div>
+<p class="source">Simplified 2-D illustration of the intuition; real embeddings are high-dimensional.</p>
+<aside>An embedding converts text into a numerical representation that captures aspects of its meaning. “Weekly supermarket purchases” and “everyday grocery shopping” use different words, but their embeddings may be close together. We used OpenAI’s text-embedding-3-small. The simulator converts both queries and card descriptions into vectors and calculates cosine similarity; higher similarity means closer semantic alignment within the embedding model. Example: “Which card can help me save money when filling up my car?” matches “Rewards on fuel purchases” with little keyword overlap.
+
+What to say: “The introduction of embeddings allowed the simulator to evaluate the semantic relationship between the customer’s requirement and the product description. This is particularly useful because customers rarely describe their needs using exactly the same terminology as a bank’s website.”</aside>
+</section>

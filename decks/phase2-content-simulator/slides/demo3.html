@@ -1,0 +1,26 @@
+<section id="demo3" class="tint with-foot">
+<p class="eyebrow">Demo 3 · Another card wins</p>
+<h2>V5 kept Duo first, yet the model picked LuLu</h2>
+<p style="margin-bottom:28px">Abu Dhabi resident · salary AED 12,000 · spends AED 4,500 · wants grocery rewards · target ENBD Duo</p>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.1;gap:12px">
+<h3 style="margin:0">Trial 1</h3>
+<table>
+<tr><th>Metric</th><th>Baseline V0</th><th>Optimized V5</th></tr>
+<tr><td>Duo retrieval position</td><td>1</td><td>1</td></tr>
+<tr><td>Model selection</td><td>ENBD Duo</td><td><b>ENBD LuLu</b></td></tr>
+<tr><td>Target verified</td><td>Yes</td><td><span class="chip no">No</span></td></tr>
+</table>
+<p class="small" style="margin-top:8px">Spending is below the AED 5,000 needed for Duo’s higher reward rate in our record.</p>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p class="eyebrow" style="color:#F2A65A">The question it raises</p><p style="color:#F7F6F2;font-size:32px;line-height:1.35">If the AI picks another suitable ENBD card, is that a failure for the bank?</p></div>
+</div>
+</div>
+<p class="source">This led to the portfolio-level view in Phase 3. Uses Phase 2’s original Duo fee assumption.</p>
+<aside>Click “3 · Another card wins”. The customer is an Abu Dhabi resident earning AED 12,000 per month, spending AED 4,500 per statement period, primarily interested in grocery rewards. Compare trial 1: Duo is first in retrieval under both, but under V5 the model selects ENBD LuLu, so the target is not verified. Then change the trial dropdown to trials 2 and 3 to show how selection varies across repeats.
+
+Why it matters: spending is below the AED 5,000 threshold for Duo’s higher reward rate in our reference record. The model may favour LuLu assuming the customer shops there; that assumption itself needs verification. It reveals a limit of the original metric: if Duo is the target but the AI picks another appropriate ENBD card, that is probably not a business failure.
+
+What to say: “We identified a difference between optimizing an individual financial product and optimizing the bank’s overall product portfolio. A customer receiving another suitable ENBD product could still represent a successful outcome for the bank.” This motivated the portfolio-level approach in Phase 3. Remember the demo reflects Phase 2’s original Duo fee assumption.</aside>
+</section>

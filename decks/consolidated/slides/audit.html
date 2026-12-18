@@ -1,0 +1,13 @@
+<section id="audit" class="foot" data-transition="fade">
+<p class="eyebrow">2 · Audit</p>
+<h2>From memory, AI answers about our cards are mostly wrong. Our documents fix most of it</h2>
+<table>
+<tr><th>What the AI saw</th><th class="num">Qwen 3.8: wrong</th><th class="num">Gemma 4: wrong</th><th class="num">Correct (both)</th></tr>
+<tr><td>Memory only (chatbot without search)</td><td class="num"><b>9</b> / 10</td><td class="num">3 / 10</td><td class="num">1 / 10</td></tr>
+<tr><td>Official product page</td><td class="num">1 / 10</td><td class="num">1 / 10</td><td class="num">5 / 10</td></tr>
+<tr><td>Product page + Key Facts Statement</td><td class="num">0 / 10</td><td class="num">0 / 10</td><td class="num"><b>8</b> / 10</td></tr>
+</table>
+<p class="takeaway">With the page alone, 4 of 10 answers come back “not in the document”: fees, late fee and full interest rate live only in the KFS.</p>
+<p class="source">10 ENBD card questions, open-weight models on own GPUs, temperature 0. Graded by regex against page and KFS figures fetched 17 Dec 2026.</p>
+<aside>Gemma refuses more, Qwen invents more (e.g. “AED 250 annual fee” for Visa Flexi; the KFS says AED 735). Retrieval was assumed perfect: we handed over the right page.</aside>
+</section>

@@ -1,0 +1,29 @@
+<section id="metric" class="with-foot">
+<p class="eyebrow">Primary metric</p>
+<h2>Success is any suitable ENBD card, not one target card</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1;gap:20px">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="color:#F7F6F2;font-size:32px">Verified ENBD rate = verified ENBD selections ÷ eligible ENBD opportunities</p></div>
+<p>An opportunity exists when at least one ENBD card in the <b>whole catalog</b> fits the customer’s constraints and interest, decided before seeing retrieval or the model.</p>
+<p class="small">72 of 160 scenarios had an ENBD opportunity; 96 had a suitable product from any issuer.</p>
+</div>
+<div class="col" style="flex:1">
+<table>
+<tr><th class="num">Denominator</th><th>Meaning</th></tr>
+<tr><td class="num">72</td><td>Unique ENBD opportunity scenarios</td></tr>
+<tr class="hi"><td class="num">216</td><td>ENBD opportunity trials per model and condition</td></tr>
+<tr><td class="num">288</td><td>Suitable-product trials across all banks</td></tr>
+<tr><td class="num">480</td><td>All trials per model and condition</td></tr>
+<tr><td class="num">6,720</td><td>Entire generation experiment</td></tr>
+</table>
+</div>
+</div>
+<p class="source">72 × 3 repetitions = 216 eligible ENBD opportunities per model and treatment.</p>
+<aside>Understand this extremely well before presenting. Phase 2 rewarded selecting one specific target card. If the target was LuLu Titanium but the model recommended ENBD U By Emaar Family because it fit better, that might still be a successful business outcome. So we moved to a portfolio-level metric.
+
+Verified ENBD rate = verified ENBD selections ÷ eligible ENBD opportunities × 100. An eligible ENBD opportunity exists when at least one ENBD card in the entire knowledge base matches the customer’s encoded financial constraints and spending interest, determined before looking at retrieval or model output.
+
+Why: if a customer wants school-fee benefits and no screenable ENBD product is tagged for it, penalizing ENBD would mislead. Counting only questions where ENBD was retrieved would inflate performance. This denominator avoids both.
+
+Of 160 scenarios, 72 had at least one suitable ENBD opportunity, 96 had at least one suitable product from any issuer, and the rest tested abstention or catalog gaps. With three repetitions, 72 × 3 = 216 ENBD opportunities per model and treatment. That’s why you’ll see 216, 288, 480 and 6,720 as denominators.</aside>
+</section>

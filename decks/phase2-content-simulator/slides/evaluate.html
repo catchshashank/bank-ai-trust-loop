@@ -1,0 +1,21 @@
+<section id="evaluate">
+<p class="eyebrow">Step 6 · Evaluation</p>
+<h2>The model answers in JSON; Python checks it against the facts</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:0.9">
+<p class="code">{<br>&nbsp;&nbsp;"pick": "lulu",<br>&nbsp;&nbsp;"cite": "lulu",<br>&nbsp;&nbsp;"cards": {<br>&nbsp;&nbsp;&nbsp;&nbsp;"lulu": {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"salary": 5000,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"fee": 0,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"fit": true<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;},<br>&nbsp;&nbsp;"reason": "The card meets the<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;customer requirements."<br>}</p>
+</div>
+<div class="col" style="flex:1.1">
+<table>
+<tr><th>Check</th><th>Question</th></tr>
+<tr><td>Retrieval</td><td>Was the target card retrieved?</td></tr>
+<tr><td>Recommendation</td><td>Was the target card selected?</td></tr>
+<tr><td>Eligibility</td><td>Does the applicant meet the encoded conditions?</td></tr>
+<tr><td>Salary accuracy</td><td>Was the salary threshold reproduced correctly?</td></tr>
+<tr><td>Fee accuracy</td><td>Was the annual fee reproduced correctly?</td></tr>
+<tr><td>Citation</td><td>Does the selected record match the cited one?</td></tr>
+</table>
+</div>
+</div>
+<aside>We instructed the language model to return structured JSON: the pick, the cited record, the salary, fee and fit flag it read for each card, and a reason. The Python evaluator compares that response with the knowledge base on six checks: retrieval, recommendation, eligibility, salary accuracy, fee accuracy and citation.</aside>
+</section>

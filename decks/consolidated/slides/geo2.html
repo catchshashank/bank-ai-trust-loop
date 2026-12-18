@@ -1,0 +1,12 @@
+<section id="geo2" class="foot" data-transition="fade">
+<p class="eyebrow">Can rewriting our pages change the pick? · GEO Phase 2</p>
+<h2>A rewrite moved our card up the list, but the model already chose it</h2>
+<div class="row">
+<div class="card"><p class="big">70%</p><h3>first place in search, up from 47%</h3><p>Combined rewrite vs plain text, 30 eligible scenarios</p></div>
+<div class="card"><p class="big">97.8%</p><h3>already right before the rewrite</h3><p>88 of 90 verified picks; the rewrite scored 96.7%. Maximum possible gain was 2.2 pp, our target was 10</p></div>
+<div class="card"><p class="big warn">1</p><h3>Arabic eligibility incident</h3><p>Salary AED 4,500, card minimum AED 5,000: the model picked the card and marked it eligible while its own text said the salary was too low</p></div>
+</div>
+<p class="takeaway">Lessons: make the benchmark harder, and never let software act on the model’s pick alone. Eligibility needs a rule.</p>
+<p class="source">BM25 simulator, 6 text variants of 3 ENBD cards, 72 scenarios, GPT-6 Luna, 1,728 outputs, all valid JSON.</p>
+<aside>Rank moved, but the same three cards reached the model in every scenario, so the rank change could not change what the model saw. That is why Phase 3 widened the catalogue to 35 cards and close competitors.</aside>
+</section>

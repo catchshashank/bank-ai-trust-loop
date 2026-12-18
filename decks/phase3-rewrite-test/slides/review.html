@@ -1,0 +1,34 @@
+<section id="review" class="with-foot">
+<p class="eyebrow">Accuracy of explanations</p>
+<h2>A blinded cross-model review flagged 26 issues the rules couldn’t catch</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.2;gap:16px">
+<table>
+<tr><th>Review result</th><th class="num">Count</th></tr>
+<tr><td>Responses screened</td><td class="num">256</td></tr>
+<tr><td>Potential material issues flagged</td><td class="num">77</td></tr>
+<tr><td>· already blocked by the validator</td><td class="num">48</td></tr>
+<tr class="hi"><td>· had passed structured validation</td><td class="num">26</td></tr>
+<tr><td>· abstentions</td><td class="num">3</td></tr>
+</table>
+<div class="card" style="flex:none;padding:22px 28px"><p style="color:#14213D"><b>Example:</b> an HSBC Live+ pick passed the ID check, but the explanation invented an AED 5,000 monthly spend requirement not in the digest.</p></div>
+</div>
+<div class="col" style="flex:0.8;align-items:center">
+<h3 style="align-self:flex-start">Two layers of protection</h3>
+<div class="vnode blue"><p class="t">AI-generated recommendation</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p class="t">Structured rule validation</p><p class="small" style="text-align:center">Salary, fee, ID</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode warmn"><p class="t">Financial claim checking</p><p class="small" style="text-align:center">Benefits, thresholds, conditions</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p class="t">Customer-facing response</p></div>
+</div>
+</div>
+<p class="source">Claude reviewed GPT and vice versa, labels hidden. The 77 flags are provisional; bilingual human review is still outstanding.</p>
+<aside>Structured eligibility validation is necessary but not enough to verify every statement a model generates. So we ran a blinded cross-model review: Claude reviewed selected GPT responses and GPT reviewed selected Claude responses, with treatment labels hidden and the reference records supplied.
+
+256 screened; 77 potential material issues flagged; 48 already blocked by the validator; 26 had passed structured validation; 3 were abstentions.
+
+Example: one response recommended HSBC Live+. The customer met the encoded requirements, but the model introduced an AED 5,000 monthly spending requirement absent from the supplied HSBC digest. The ID passed validation while the explanation contained a potentially unsupported financial condition.
+
+Business implication: two layers of protection, structured rule validation (salary, fee, ID) then financial claim checking (benefits, thresholds, conditions) before the customer-facing response. For critical numbers, an even stronger approach is to populate them directly from an approved product database.
+
+The 77 automated flags are provisional: reviewer models can make mistakes, and independent bilingual human verification remains outstanding.</aside>
+</section>

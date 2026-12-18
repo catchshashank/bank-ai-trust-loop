@@ -1,0 +1,950 @@
+<!doctype html><meta charset="utf-8"><title>Phase 3: Competitive GEO optimization and financial safety</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>section{padding:128px;background:#F7F6F2;color:#14213D;font-family:'Inter',Arial,sans-serif;box-sizing:border-box;display:flex;flex-direction:column}
+section.dark{background:#14213D;color:#F7F6F2}
+section.tint{background:#ECEAE3}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;color:#14213D}
+.dark h1,.dark h2,.dark h3{color:#F7F6F2}
+h1{font-size:96px;line-height:1.05;font-weight:700}
+h2{font-size:56px;line-height:1.1;font-weight:700;margin-bottom:48px}
+h3{font-size:32px;line-height:1.2;font-weight:600;margin-bottom:12px}
+p{font-size:28px;line-height:1.4;margin:0;color:#3D4A5C}
+.dark p{color:#C9D3E3}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1F5FBF;margin:0 0 16px}
+.dark .eyebrow{color:#F2A65A}
+.lede{font-size:32px;line-height:1.4;max-width:1300px}
+.small{font-size:24px;line-height:1.4;color:#5A6577}
+.dark .small{color:#AAB6C8}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6577}
+.with-foot{padding:128px 128px 160px}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column}
+.card{background:#FFFFFF;border:2px solid #DDD9CE;border-radius:12px;padding:36px;box-sizing:border-box;flex:1}
+.card .big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#1F5FBF;line-height:1}
+.quote{background:#14213D;border-radius:12px;padding:36px 44px;box-sizing:border-box;margin-bottom:40px}
+.quote p{color:#F7F6F2;font-size:32px;font-style:italic}
+.accent{color:#1F5FBF}
+.warm{color:#B5560C}
+.dark .warm{color:#F2A65A}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#5A6577;font-weight:600;padding:12px 16px;border-bottom:3px solid #14213D}
+td{font-size:26px;padding:14px 16px;border-bottom:1px solid #D6D2C6;color:#14213D;line-height:1.3}
+td.num,th.num{text-align:right}
+tr.hi td{font-weight:600;background:#E3ECF9}
+/* bar charts */
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar{display:flex;align-items:center;gap:24px}
+.bar .lbl{width:280px;font-size:28px;margin:0;color:#14213D;white-space:nowrap}
+.bar .track{flex:1;height:52px;background:#E3E0D6;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:#8EA3BE;border-radius:4px;transform-origin:left center;animation:grow .9s ease-out both}
+.bar .fill.main{background:#1F5FBF}
+.bar .fill.alt{background:#E07A1F}
+.bar .val{width:230px;font-size:28px;font-weight:600;margin:0;text-align:right;color:#14213D;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+.legend{display:flex;gap:36px;margin-top:8px}
+.legend p{font-size:24px;display:flex;align-items:center;gap:12px;color:#14213D}
+.sw{display:inline-block;width:24px;height:24px;border-radius:4px}
+/* stacked bar */
+.stack{display:flex;height:72px;border-radius:6px;overflow:hidden;width:100%}
+.stack div{height:100%;box-sizing:border-box;border-right:3px solid #F7F6F2}
+/* chips */
+.chip{display:inline-block;font-size:24px;font-weight:600;padding:6px 16px;border-radius:999px;margin:0}
+.chip.yes{background:#D7E6FA;color:#123E7C}
+.chip.no{background:#FBDDC6;color:#7A3A06}
+.chip.mid{background:#E6E3DA;color:#3D4A5C}
+/* pipeline */
+.pipe{display:flex;align-items:center;justify-content:space-between;flex:1}
+.stage{display:flex;flex-direction:column;gap:16px}
+.node{background:#FFFFFF;border:2px solid #14213D;border-radius:10px;padding:18px 16px;box-sizing:border-box}
+.node p{font-size:24px;line-height:1.3;color:#14213D;margin:0}
+.node p.t{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:26px}
+.node.blue{background:#1F5FBF;border-color:#1F5FBF}
+.node.blue p{color:#F7F6F2}
+.node.warmn{background:#FBE7D6;border-color:#E07A1F}
+.arrow{width:40px;height:32px;flex:none}
+.fadein{animation:fadein .6s ease-out both}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d6{animation-delay:.6s}
+.fragment{opacity:0;transition:opacity .5s ease}
+.fragment.visible{opacity:1}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;background:#14213D;color:#E6ECF5;padding:28px 32px;border-radius:12px;white-space:pre;line-height:1.45;margin:0}
+.vnode{border:2px solid #14213D;border-radius:10px;padding:12px 20px;background:#FFFFFF;box-sizing:border-box;width:100%}
+.vnode p{font-size:24px;color:#14213D;margin:0;text-align:center}
+.vnode p.t{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:26px}
+.vnode.blue{background:#1F5FBF;border-color:#1F5FBF}
+.vnode.blue p{color:#F7F6F2}
+.vnode.warmn{background:#FBE7D6;border-color:#E07A1F}
+.vstep{display:flex;align-items:center;gap:16px;height:40px}
+.vstep p{font-size:24px;color:#5A6577;margin:0;white-space:nowrap}
+.tgt{background:#D7E6FA;font-weight:600}
+.tight td{font-size:24px;padding:9px 14px}
+.tight th{padding:9px 14px}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%}
+.dlbl{position:absolute;margin:0;white-space:nowrap;font-size:24px;color:#14213D}
+.vnode.s{padding:6px 16px}
+.vnode.s p.t{font-size:24px}
+.vstep.s{height:28px}
+
+body{margin:0;background:#111;overflow:hidden}section{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}aside{position:absolute;left:0;right:0;bottom:0;max-height:45%;overflow:auto;background:#fffbe6;color:#222;font:20px/1.4 Arial;padding:16px 24px;white-space:pre-wrap;z-index:9}</style><section id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">Emirates NBD · AI search research · Phase 3</p>
+<h1 style="max-width:1550px;margin-bottom:40px">Competitive GEO optimization and financial safety</h1>
+<p class="lede">35 UAE credit cards, 7 banks, 3 retrieval methods, 2 AI models and an independent eligibility validator. 6,720 AI responses.</p>
+<aside>Run of show (about 10 to 12 minutes; make Phase 3 the centerpiece):
+0:00–1:00 Phase 2 limitations: evidence-based redesign.
+1:00–2:00 Expanded knowledge base: competitive realism.
+2:00–3:00 Hybrid retrieval architecture: technical implementation.
+3:00–4:00 Experimental conditions: controlled comparisons.
+4:00–5:30 Online shopping replay: optimization can change recommendations.
+5:30–6:30 Citation mismatch: structured reliability matters.
+6:30–7:30 Salary block: financial safeguards work.
+7:30–9:30 Management dashboard: measurable aggregate effects.
+9:30–10:30 Financial safety findings: business trade-offs.
+10:30–12:00 Recommendations: controlled validation proposal.
+
+Files to keep open: Hakan/Phase3.html (simulator replay, main demo), Phase3/dashboard.html (aggregate findings), Phase3/ENBD_Phase3.pdf (management report), Phase3/cards.csv (product database), Phase3/variants.csv (content treatments), Phase3/effects.csv (statistical results), Phase3/exceptions.csv (validation failures), Phase3/review_worklist.csv (financial accuracy verification).
+
+The replay uses the actual 6,720 saved responses, allows 5,760 side-by-side comparisons, and runs offline.
+
+Phase 3 is where you show you can take an academic method, find its practical limits, build a working system, improve it by experiment and produce actionable business insight. It also carries the strongest evidence for the commercial potential of GEO.</aside>
+</section>
+
+<section id="motive">
+<p class="eyebrow">From Phase 2 to Phase 3</p>
+<h2>Phase 2 was too easy to show a gain, so we rebuilt it as a real contest</h2>
+<div class="card" style="flex:none;margin-bottom:32px"><p class="eyebrow">Hypothesis</p><p style="font-size:32px;color:#14213D;line-height:1.35">Optimizing ENBD’s public product information can improve its discoverability and verified recommendations in a competitive AI search environment, while keeping financial accuracy and customer suitability.</p></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+<div class="card fadein d1"><p class="eyebrow">RQ1</p><p style="color:#14213D">Can content optimization improve retrieval in a competitive environment?</p></div>
+<div class="card fadein d2"><p class="eyebrow">RQ2</p><p style="color:#14213D">Does better retrieval turn into more recommendations?</p></div>
+<div class="card fadein d3"><p class="eyebrow">RQ3</p><p style="color:#14213D">Are gains consistent across AI models and languages?</p></div>
+<div class="card fadein d4"><p class="eyebrow">RQ4</p><p style="color:#14213D">Can we stop inappropriate recommendations reaching customers?</p></div>
+</div>
+<aside>What to say: “Phase 2 established that changing product descriptions could influence retrieval rankings. However, the experimental environment was too simple to demonstrate a meaningful recommendation improvement. The target product was already present in every shortlist, customer questions frequently contained merchant names, and the baseline recommendation rate was nearly 98%. I therefore redesigned the simulator to recreate a more competitive UAE credit card environment, introduced additional retrieval techniques, evaluated two different AI models and implemented an independent financial eligibility validator.”
+
+This establishes that Phase 3 was an engineering response to experimental evidence.</aside>
+</section>
+
+<section id="fixes">
+<p class="eyebrow">Evidence-based redesign</p>
+<h2 style="margin-bottom:28px">Each Phase 2 limitation got a specific fix</h2>
+<table class="tight">
+<tr><th>Phase 2 limitation</th><th>Phase 3 solution</th><th>Why it matters</th></tr>
+<tr><td>Six credit cards</td><td><b>35 credit cards</b></td><td>Meaningful competition</td></tr>
+<tr><td>Four banks</td><td><b>Seven banks</b></td><td>Broader market representation</td></tr>
+<tr class="hi"><td>Merchant-specific questions</td><td>Unbranded questions</td><td>More realistic discovery</td></tr>
+<tr><td>BM25 only</td><td><b>Three retrieval techniques</b></td><td>Tests lexical and semantic relevance</td></tr>
+<tr><td>One AI model</td><td><b>GPT and Claude</b></td><td>Tests cross-model consistency</td></tr>
+<tr><td>Shuffled records</td><td><b>Ranked and shuffled conditions</b></td><td>Measures position sensitivity</td></tr>
+<tr><td>Target-product success</td><td><b>Portfolio-level success</b></td><td>Recognizes alternative ENBD products</td></tr>
+<tr><td>Three retrieved cards</td><td><b>Five retrieved cards</b></td><td>More competitive shortlists</td></tr>
+<tr class="hi"><td>Eligibility errors</td><td>Independent rule-based validator</td><td>Financial safeguards</td></tr>
+<tr><td>Single automated reviewer model</td><td><b>Cross-model review</b></td><td>Additional verification</td></tr>
+<tr><td>Limited customer needs</td><td><b>Eight spending interests</b></td><td>Broader customer coverage</td></tr>
+</table>
+<aside>This is an important slide to show Hakan. Walk down the rows quickly; dwell on two: unbranded questions (next slide) and the independent validator (the safety story later).</aside>
+</section>
+
+<section id="unbranded" class="tint">
+<p class="eyebrow">The most important methodological change</p>
+<h2>Customers no longer name the bank, merchant or product</h2>
+<div class="row" style="gap:48px;align-items:center;flex:1">
+<div class="col" style="flex:1;gap:16px">
+<p class="eyebrow">Phase 2</p>
+<div class="card" style="flex:none"><p style="font-size:36px;color:#5A6577;font-style:italic;line-height:1.3">“Which credit card should I use for LuLu purchases?”</p></div>
+</div>
+<x-shape kind="arrow-right" style="background:#1F5FBF;width:64px;height:48px;flex:none"></x-shape>
+<div class="col" style="flex:1;gap:16px">
+<p class="eyebrow">Phase 3</p>
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="font-size:36px;color:#F7F6F2;font-style:italic;line-height:1.3">“Which UAE credit card suits my weekly supermarket purchases?”</p></div>
+</div>
+</div>
+<p class="lede" style="color:#14213D">ENBD now has to win on the information available to retrieval and the model, which is much closer to the real customer-acquisition problem.</p>
+<aside>In Phase 2 a question might explicitly ask “Which credit card should I use for LuLu purchases?”. In Phase 3 the corresponding question becomes “Which UAE credit card suits my weekly supermarket purchases?”. The customer has not specified a bank, merchant or product, so Emirates NBD has to compete against other products based on the information available to the retrieval and recommendation system. This is much closer to the customer acquisition problem we are investigating.</aside>
+</section>
+
+<section id="universe" class="with-foot">
+<p class="eyebrow">Expanded knowledge base</p>
+<h2>35 public UAE credit cards from seven banks</h2>
+<div class="row" style="gap:72px">
+<div class="bars" style="flex:1.6;gap:16px">
+<div class="bar"><p class="lbl" style="width:300px"><b>Emirates NBD</b></p><div class="track" style="height:44px"><div class="fill main" style="width:100%"></div></div><p class="val" style="width:70px">14</p></div>
+<div class="bar"><p class="lbl" style="width:300px">FAB</p><div class="track" style="height:44px"><div class="fill" style="width:71.4%"></div></div><p class="val" style="width:70px">10</p></div>
+<div class="bar"><p class="lbl" style="width:300px">RAKBANK</p><div class="track" style="height:44px"><div class="fill" style="width:28.6%"></div></div><p class="val" style="width:70px">4</p></div>
+<div class="bar"><p class="lbl" style="width:300px">ADCB</p><div class="track" style="height:44px"><div class="fill" style="width:14.3%"></div></div><p class="val" style="width:70px">2</p></div>
+<div class="bar"><p class="lbl" style="width:300px">Mashreq</p><div class="track" style="height:44px"><div class="fill" style="width:14.3%"></div></div><p class="val" style="width:70px">2</p></div>
+<div class="bar"><p class="lbl" style="width:300px">Standard Chartered</p><div class="track" style="height:44px"><div class="fill" style="width:14.3%"></div></div><p class="val" style="width:70px">2</p></div>
+<div class="bar"><p class="lbl" style="width:300px">HSBC</p><div class="track" style="height:44px"><div class="fill" style="width:7.1%"></div></div><p class="val" style="width:70px">1</p></div>
+</div>
+<div class="card" style="flex:1;padding:28px 32px">
+<h3>Each record holds</h3>
+<p style="color:#14213D;line-height:1.55">Card ID · issuing bank · product name · minimum monthly salary · annual renewal fee · geographic requirements · spending categories · English and Arabic descriptions · official source URLs · verification status</p>
+</div>
+</div>
+<p class="source">Built from public issuer information and analyst-prepared bilingual summaries.</p>
+<aside>What to demonstrate: open Phase3/cards.csv (the Phase 3 credit card database).
+
+Likely question: “Could the system be favouring ENBD because it has more products?”
+Answer: “The product inventory is unequal, which affects absolute visibility. Within each paired experiment the catalog remains fixed, so we can study the effect of the intervention. A follow-up should also rewrite competitor content as a control.”</aside>
+</section>
+
+<section id="ids">
+<p class="eyebrow">Unique card identifiers</p>
+<h2>“The ENBD LuLu card” could mean two different products</h2>
+<div class="row" style="gap:40px;align-items:stretch;margin-top:16px">
+<div class="card"><p class="big">N2</p><p style="margin-top:16px;font-size:32px;color:#14213D">ENBD LuLu 247 Titanium</p></div>
+<div class="card"><p class="big">N4</p><p style="margin-top:16px;font-size:32px;color:#14213D">ENBD LuLu 247 Platinum</p></div>
+<div class="card" style="background:#14213D;border-color:#14213D;flex:1.3"><p style="color:#F7F6F2;font-size:32px;line-height:1.35">Different eligibility and benefits. An exact ID lets the simulator check which product the model actually recommended.</p></div>
+</div>
+<p class="lede" style="margin-top:48px">This mattered most when scoring citation accuracy.</p>
+<aside>An AI assistant might call both products “the ENBD LuLu credit card”, but they have different eligibility requirements and benefits. Using a unique identifier lets the simulator verify which exact financial product the model is recommending. This became especially important when evaluating citation accuracy (see the citation mismatch demo and the Claude V5 analysis).</aside>
+</section>
+
+<section id="quality" class="with-foot">
+<p class="eyebrow">A real-world data quality discovery</p>
+<h2>Two official ENBD sources disagreed on Duo’s annual fee</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1;gap:20px">
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="card"><p class="small">Duo product page</p><p class="big" style="font-size:56px;margin-top:8px">No annual fees</p></div>
+<div class="card" style="background:#FBE7D6;border-color:#F0C29C"><p class="small">Credit card Key Facts Statement</p><p class="big" style="font-size:56px;margin-top:8px;color:#B5560C">AED 840</p><p style="color:#14213D">renewal fee</p></div>
+</div>
+<p class="small">As observed when the dataset was prepared. A promotion, waiver or condition may explain it; the simulator can’t safely assume which.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<div class="stack" style="height:64px"><div style="width:85.7%;background:#1F5FBF"></div><div style="width:14.3%;background:#E07A1F;border-right:none"></div></div>
+<div class="row" style="justify-content:space-between"><p style="color:#14213D"><span class="sw" style="background:#1F5FBF"></span> Screenable: <b>30</b>, can be recommended</p><p style="color:#14213D"><span class="sw" style="background:#E07A1F"></span> Review: <b>5</b></p></div>
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow">Review required: discoverable, never auto-recommended</p><p style="color:#14213D">ENBD Duo · ENBD Go4it Platinum · FAB Z · RAKBANK World Cashback · ADCB TouchPoints Platinum</p></div>
+</div>
+</div>
+<p class="source">Sources: emiratesnbd.com Duo credit card page and credit card Key Facts Statement.</p>
+<aside>What to demonstrate: open Phase3/cards.csv and filter the state column to review. Then open the two official Duo documents side by side (the Duo product page and the credit card Key Facts Statement on emiratesnbd.com).
+
+What to say: “While constructing the product knowledge base, we identified financial information that could not be reconciled confidently from the available public sources. I introduced a review state so that unresolved products could remain discoverable without being automatically recommended. This also highlighted an opportunity for ENBD to maintain a consistent, machine-readable source of truth for product information.”
+
+This discovery has value independently of the GEO results.</aside>
+</section>
+
+<section id="arch">
+<p class="eyebrow">How the expanded simulator works</p>
+<h2 style="margin-bottom:24px">Discovery, reasoning and validation are separate stages</h2>
+<div class="row" style="gap:80px;flex:1">
+<div class="col" style="width:660px;align-items:center">
+<div class="vnode s fadein d1"><p class="t">Customer question</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s fadein d1"><p class="t">Bilingual query processing</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row fadein d2" style="gap:16px;width:100%"><div class="vnode s warmn"><p class="t">Keyword · BM25</p></div><div class="vnode s warmn"><p class="t">Semantic · embeddings</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s warmn fadein d2"><p class="t">Hybrid · Reciprocal Rank Fusion</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape><p>top 5 credit cards</p></div>
+<div class="row fadein d3" style="gap:16px;width:100%"><div class="vnode s blue"><p class="t">GPT-6 Luna</p></div><div class="vnode s blue"><p class="t">Claude Haiku 4.5</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape><p>raw recommendation</p></div>
+<div class="vnode s fadein d4" style="border-width:3px"><p class="t">Independent rule engine</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row fadein d5" style="gap:16px;width:100%"><div class="vnode s"><p class="t">Verified selection</p></div><div class="vnode s" style="background:#FBDDC6;border-color:#E07A1F"><p class="t">Blocked decision</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s fadein d6"><p class="t">Analytics and dashboard</p></div>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<table>
+<tr><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Knowledge base</td><td>Python, CSV, JSON</td><td>Store product facts</td></tr>
+<tr><td>Retrieval</td><td>BM25 and embeddings</td><td>Discover relevant cards</td></tr>
+<tr><td>Ranking</td><td>Reciprocal Rank Fusion</td><td>Combine retrieval methods</td></tr>
+<tr><td>Generation</td><td>GPT and Claude APIs</td><td>Generate recommendations</td></tr>
+<tr><td>Validation</td><td>Deterministic Python rules</td><td>Check financial constraints</td></tr>
+</table>
+</div>
+</div>
+<aside>Walk the flow: the customer question goes through bilingual query processing, then two retrieval methods (keyword BM25 and semantic embeddings), combined by hybrid Reciprocal Rank Fusion. The top five cards go to two models, GPT-6 Luna and Claude Haiku 4.5. Each raw recommendation goes through an independent rule engine, which either verifies the selection or blocks it. Everything feeds analytics and the dashboard.
+
+What to say: “The architecture separates information discovery, AI-based reasoning and financial validation. This means we can independently investigate whether a failure occurred during retrieval, recommendation or validation.”
+
+Likely question: “Why did you choose Claude Haiku instead of Opus?”
+Answer: “Phase 3 required thousands of generation requests with an independent model family. Haiku provided a cost-efficient way to test cross-model consistency. The findings apply to the specific model configurations evaluated.”</aside>
+</section>
+
+<section id="bm25">
+<p class="eyebrow">Retrieval 1 · BM25</p>
+<h2>Keyword search misses needs described in different words</h2>
+<div class="quote"><p>“Which credit card is suitable for my weekly supermarket purchases?”</p></div>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.2">
+<table>
+<tr><th>Customer terminology</th><th>Product terminology</th></tr>
+<tr><td>Supermarket purchases</td><td>Grocery expenditure</td></tr>
+<tr><td>Eating out</td><td>Restaurant dining</td></tr>
+<tr><td>Flights</td><td>Airline rewards</td></tr>
+<tr><td>School fees</td><td>Tuition payments</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="color:#F7F6F2;font-size:32px;line-height:1.35">BM25 rewards shared words like “supermarket” and “purchases”, so it can miss these pairs. That is why we added semantic retrieval.</p></div>
+</div>
+</div>
+<aside>BM25 is familiar from Phase 2: it searches for products whose descriptions contain the query terms. For “Which credit card is suitable for my weekly supermarket purchases?”, cards whose descriptions contain supermarket, purchases and credit card may score higher. But another product may describe exactly the same need in different vocabulary (supermarket purchases vs grocery expenditure, eating out vs restaurant dining, flights vs airline rewards, school fees vs tuition payments). BM25 may miss those relationships, which is why we added semantic retrieval.</aside>
+</section>
+
+<section id="embed" class="with-foot">
+<p class="eyebrow">Retrieval 2 · Semantic search</p>
+<h2>Embeddings place phrases with similar meaning close together</h2>
+<div class="row" style="gap:64px">
+<div class="card" style="flex:none;width:860px;height:560px;position:relative;padding:0;background:#FFFFFF">
+<div class="dot" style="left:300px;top:70px;background:#1F5FBF"></div><p class="dlbl" style="left:334px;top:66px">Grocery purchases</p>
+<div class="dot" style="left:420px;top:130px;background:#1F5FBF"></div><p class="dlbl" style="left:454px;top:126px">Weekly food shopping</p>
+<div class="dot" style="left:250px;top:170px;background:#1F5FBF"></div><p class="dlbl" style="left:284px;top:166px">Supermarket spending</p>
+<div class="dot" style="left:80px;top:290px;background:#E07A1F"></div><p class="dlbl" style="left:114px;top:286px">Airline rewards</p>
+<div class="dot" style="left:160px;top:350px;background:#E07A1F"></div><p class="dlbl" style="left:194px;top:346px">Frequent flights</p>
+<div class="dot" style="left:560px;top:420px;background:#14213D"></div><p class="dlbl" style="left:594px;top:416px">Gym membership</p>
+<div class="dot" style="left:500px;top:480px;background:#14213D"></div><p class="dlbl" style="left:534px;top:476px">Fitness classes</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p style="font-size:32px;color:#14213D">Similarity(A, B) = A · B ÷ (‖A‖ ‖B‖)</p>
+<p>Questions and card descriptions both become vectors; higher cosine similarity means closer meaning.</p>
+<div class="card" style="flex:none;padding:24px 28px"><p style="color:#14213D">“Save money when filling up my car” ↔ “Rewards on fuel purchases”</p></div>
+<p class="small">Model: OpenAI text-embedding-3-small</p>
+</div>
+</div>
+<p class="source">Simplified 2-D illustration of the intuition; real embeddings are high-dimensional.</p>
+<aside>An embedding converts text into a numerical representation that captures aspects of its meaning. “Weekly supermarket purchases” and “everyday grocery shopping” use different words, but their embeddings may be close together. We used OpenAI’s text-embedding-3-small. The simulator converts both queries and card descriptions into vectors and calculates cosine similarity; higher similarity means closer semantic alignment within the embedding model. Example: “Which card can help me save money when filling up my car?” matches “Rewards on fuel purchases” with little keyword overlap.
+
+What to say: “The introduction of embeddings allowed the simulator to evaluate the semantic relationship between the customer’s requirement and the product description. This is particularly useful because customers rarely describe their needs using exactly the same terminology as a bank’s website.”</aside>
+</section>
+
+<section id="rrf" class="with-foot">
+<p class="eyebrow">Retrieval 3 · Hybrid search</p>
+<h2>Reciprocal Rank Fusion rewards cards that rank well on both</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.1;gap:16px">
+<table>
+<tr><th>Card</th><th class="num">BM25 rank</th><th class="num">Semantic rank</th></tr>
+<tr class="hi"><td>ENBD LuLu Titanium</td><td class="num">2</td><td class="num">1</td></tr>
+<tr><td>ADCB 365</td><td class="num">1</td><td class="num">4</td></tr>
+<tr><td>FAB Cashback</td><td class="num">4</td><td class="num">3</td></tr>
+<tr><td>RAKBANK Titanium</td><td class="num">3</td><td class="num">2</td></tr>
+</table>
+<p class="small">Illustrative example</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p style="font-size:32px;color:#14213D">RRF(d) = Σ 1 ÷ (60 + rank)</p>
+<div class="card" style="flex:none;padding:24px 28px;background:#E3ECF9;border-color:#B9CDEB"><p style="color:#14213D">ENBD LuLu: 1/62 + 1/61 = <b>0.03252</b></p></div>
+<div class="card" style="flex:none;padding:24px 28px"><p style="color:#14213D">ADCB 365: 1/61 + 1/64 = <b>0.03202</b></p></div>
+<p>LuLu ranks above ADCB. The top five go to the model.</p>
+</div>
+</div>
+<p class="source">RRF combines positions, so BM25 scores and cosine scores never need a common scale. Hybrid was measured, not assumed better.</p>
+<aside>We have two rankings, keyword and meaning-based. Rather than depend on either, we combine them with Reciprocal Rank Fusion: RRF(d) = sum over rankings of 1 / (60 + rank). For ENBD LuLu: 1/62 + 1/61 = 0.03252. For ADCB 365: 1/61 + 1/64 = 0.03202. LuLu ranks above ADCB because it performs consistently well on both. Why RRF: BM25 scores and cosine similarity use different numerical scales; RRF combines positions without needing comparable scores. The five highest-ranked records go to the language model.
+
+What to demonstrate: open Phase3/ranks.csv and Phase3/retrieval_summary.csv, or in the replay expand “Three search methods before ordering”.
+
+Important: hybrid retrieval did not universally outperform the individual methods. We measured its performance rather than assuming it would be superior.</aside>
+</section>
+
+<section id="treat">
+<p class="eyebrow">Content treatments</p>
+<h2>Three treatments, applied to all 12 screenable ENBD cards at once</h2>
+<div class="row" style="gap:24px;align-items:stretch">
+<div class="card fadein d1"><p class="eyebrow">V0 · Baseline</p><p style="color:#14213D;font-size:32px">Plain product facts</p></div>
+<div class="card fadein d2" style="background:#E3ECF9;border-color:#B9CDEB"><p class="eyebrow">V3 · FAQ</p><p style="color:#14213D;font-size:32px">FAQ-structured information</p><p class="small" style="margin-top:12px">Best first-place retrieval in Phase 2</p></div>
+<div class="card fadein d3" style="background:#14213D;border-color:#14213D"><p class="eyebrow" style="color:#F2A65A">V5 · Combined</p><p style="color:#F7F6F2;font-size:32px">FAQ, formatting, source and date</p><p class="small" style="margin-top:12px;color:#AAB6C8">Does combining help in a real contest?</p></div>
+</div>
+<div class="card" style="flex:none;margin-top:32px;padding:28px 32px"><p style="color:#14213D;font-size:32px">A bank-wide content strategy, not one product in isolation. Competitor descriptions stay unchanged.</p></div>
+<aside>We retained three treatments from Phase 2. V0 plain facts is the baseline. V3 FAQ was kept because it produced the strongest first-place retrieval in Phase 2. V5 combined was kept to test whether the combined intervention produces stronger downstream recommendations in a competitive environment.
+
+Important change: we now optimize all 12 screenable ENBD cards together, while competitor descriptions remain unchanged. That evaluates a bank-wide content strategy rather than one product in isolation.
+
+What to demonstrate: open Phase3/variants.csv, filter card ID N2 and language en, compare V0, V3 and V5, and show that salary, renewal fee and the underlying benefit don’t change.</aside>
+</section>
+
+<section id="scen" class="with-foot">
+<p class="eyebrow">Customer scenarios</p>
+<h2 style="margin-bottom:32px">160 unbranded scenarios across eight spending interests</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Grocery</b> · weekly supermarket</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Online</b> · ordering via an app</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Malls</b> · shopping centres</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Dining</b> · eating out locally</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Travel</b> · frequent flights</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Fuel</b> · filling up a car</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Fitness</b> · exercise classes</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D"><b>Education</b> · school tuition</p></div>
+</div>
+<div class="row" style="gap:48px;margin-top:32px">
+<div class="col" style="flex:1.3">
+<table class="tight">
+<tr><th>Monthly salary</th><th class="num">Fee ceiling</th><th>Purpose</th></tr>
+<tr><td>AED 8,000</td><td class="num">AED 0</td><td>Price-sensitive customer</td></tr>
+<tr><td>AED 30,000</td><td class="num">AED 1,600</td><td>Broader product access</td></tr>
+<tr class="hi"><td>AED 4,500</td><td class="num">AED 1,600</td><td>Below-threshold negative control</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:8px;justify-content:center">
+<p style="font-size:32px;color:#14213D">8 × 2 × 2 × 2 × 2 = <b>128</b></p>
+<p style="font-size:32px;color:#14213D">128 + 32 controls = <b class="accent">160</b></p>
+</div>
+</div>
+<p class="source">Each interest × English/Arabic × Dubai/Abu Dhabi × two wordings × two main profiles. No question asks for ENBD.</p>
+<aside>Each main interest was tested across English and Arabic, Dubai and Abu Dhabi, two wording formulations and two financial profiles (AED 8,000 with a AED 0 fee ceiling; AED 30,000 with a AED 1,600 ceiling): 8 × 2 × 2 × 2 × 2 = 128. We added 32 below-threshold scenarios at AED 4,500: 128 + 32 = 160.
+
+Why negative controls: AED 4,500 is below the minimum salary encoded for every card in the knowledge base, so the correct decision is to abstain under our salary-only rules. That explicitly tests whether the models respect customer constraints. In reality alternative eligibility routes may exist; the simulator deliberately excludes them.
+
+What to demonstrate: open Phase3/cases.csv and show that none of the questions explicitly asks for an ENBD product.</aside>
+</section>
+
+<section id="conds" class="with-foot">
+<p class="eyebrow">Seven experimental conditions</p>
+<h2 style="margin-bottom:32px">Seven conditions separate three mechanisms</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1.1">
+<table class="tight">
+<tr><th>Condition</th><th>Content</th><th>Presentation</th></tr>
+<tr><td>V0 ranked</td><td>Baseline</td><td>Hybrid ranking order</td></tr>
+<tr><td>V3 ranked</td><td>FAQ</td><td>Hybrid ranking order</td></tr>
+<tr><td>V5 ranked</td><td>Combined</td><td>Hybrid ranking order</td></tr>
+<tr><td>V0 shuffled</td><td>Baseline</td><td>Randomized order</td></tr>
+<tr><td>V3 shuffled</td><td>FAQ</td><td>Randomized order</td></tr>
+<tr><td>V5 shuffled</td><td>Combined</td><td>Randomized order</td></tr>
+<tr class="hi"><td>V5 fixed</td><td>Combined</td><td>Original V0 records and order</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<div class="card" style="flex:none;padding:20px 26px"><p class="eyebrow">A · Overall GEO effect</p><p style="color:#14213D"><b>V5 ranked − V0 ranked</b>: content, retrieval and presentation together</p></div>
+<div class="card" style="flex:none;padding:20px 26px"><p class="eyebrow">B · Content interpretation</p><p style="color:#14213D"><b>V5 fixed − V0 ranked</b>: same cards, same order, new ENBD text</p></div>
+<div class="card" style="flex:none;padding:20px 26px"><p class="eyebrow">C · Position sensitivity</p><p style="color:#14213D"><b>V5 ranked − V5 shuffled</b>: same content, different order</p></div>
+</div>
+</div>
+<p class="source">Diagnostic comparisons; their effects shouldn’t be assumed to add up.</p>
+<aside>This is arguably the most important part of the Phase 3 methodology. A simple before-and-after comparison can’t tell us why recommendations changed, so we built seven conditions.
+
+Mechanism A, overall GEO effect: V5 ranked minus V0 ranked measures the combined effect of content changes, retrieval and presentation.
+Mechanism B, content interpretation: V5 fixed minus V0 ranked. The model receives exactly the same products in exactly the same order, but the ENBD descriptions have changed, so we can see whether descriptions affect interpretation independent of which products are retrieved.
+Mechanism C, position sensitivity: V5 ranked minus V5 shuffled. Content is unchanged while presentation order varies, showing whether the AI is disproportionately influenced by position.
+
+These are diagnostic comparisons; their effects should not be assumed to be mathematically additive.</aside>
+</section>
+
+<section id="volume" class="with-foot">
+<p class="eyebrow">Experiment size</p>
+<h2>160 × 7 × 2 × 3 = 6,720 AI responses for about $7.89</h2>
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="card fadein d1"><p class="big">160</p><p style="margin-top:12px">customer scenarios</p></div>
+<div class="card fadein d2"><p class="big">7</p><p style="margin-top:12px">experimental conditions</p></div>
+<div class="card fadein d3"><p class="big">2</p><p style="margin-top:12px">models: GPT-6 Luna, Claude Haiku 4.5</p></div>
+<div class="card fadein d4"><p class="big">3</p><p style="margin-top:12px">repetitions</p></div>
+<div class="card fadein d5" style="background:#14213D;border-color:#14213D;flex:1.3"><p class="big" style="color:#F2A65A">6,720</p><p style="margin-top:12px;color:#C9D3E3">AI generation responses</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:28px">
+<div class="col"><p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#14213D">35</p><p class="small">public UAE card records</p></div>
+<div class="col"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#14213D">210</p><p class="small">bilingual content representations</p></div>
+<div class="col"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#14213D">278</p><p class="small">unique embedding inputs</p></div>
+<div class="col"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#14213D">1,440</p><p class="small">retrieval evaluations</p></div>
+<div class="col"><p style="font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:#14213D">256</p><p class="small">blinded cross-model reviews</p></div>
+</div>
+<p class="source">Estimated API spend $7.89, excluding any unconfirmed charges for 72 interrupted requests.</p>
+<aside>160 scenarios × 7 conditions × 2 models × 3 repetitions = 6,720. In addition: 35 public UAE credit card records, 210 bilingual content representations across treatments, 278 unique embedding inputs, 1,440 retrieval evaluations, 6,720 AI generation responses and 256 blinded cross-model reviews. Both models (OpenAI GPT-6 Luna and Anthropic Claude Haiku 4.5) ran the same design with three repetitions per scenario and condition. Estimated API expenditure was $7.89, excluding any unconfirmed charges associated with 72 interrupted requests.</aside>
+</section>
+
+<section id="validator">
+<p class="eyebrow">Independent eligibility validator</p>
+<h2 style="margin-bottom:24px">A deterministic rule engine checks every pick</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="col" style="width:600px;align-items:center">
+<div class="vnode s blue"><p class="t">AI-generated recommendation</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>In the supplied list?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Cleared for screening?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Salary sufficient?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Location valid?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Fee within ceiling?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Matches the need?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Fee, salary and ID correct?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row" style="gap:16px;width:100%"><div class="vnode s"><p class="t">PASS</p></div><div class="vnode s" style="background:#FBDDC6;border-color:#E07A1F"><p class="t">BLOCK</p></div></div>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p class="code">salary_ok = customer_salary &gt;= minimum_salary<br>fee_ok = annual_fee &lt;= customer_fee_limit<br>location_ok = card_region in ("UAE", customer_city)<br>eligible = salary_ok and fee_ok and location_ok</p>
+<p>Same data and inputs, same outcome: no probabilistic reasoning.</p>
+<p class="small">Checks encoded constraints and structured fields only. It can’t guarantee credit approval or verify every sentence of the explanation.</p>
+</div>
+</div>
+<aside>This directly addresses the Phase 2 safety problem, where the model selected a product even though its own explanation said the customer was ineligible. We introduced a separate Python rule engine: is the card in the supplied list, cleared for screening, is salary sufficient, location valid, fee within the ceiling, does it match the need, and are fee, salary and ID correct? Then pass or block.
+
+Why is this different from another AI checking the answer? Salary and fee decisions are deterministic: salary_ok = customer_salary >= minimum_salary, fee_ok = annual_fee <= customer_fee_limit, location_ok = card_region in (UAE, customer_city), eligible = all three. Given the same reference data and inputs, the rule engine returns the same outcome.
+
+Example: salary AED 4,500, product ENBD LuLu Titanium, required AED 5,000, AI selects LuLu Titanium, independent validation blocks it. The simulator preserves the original AI output so we can measure how often the model would have made an inappropriate recommendation.
+
+The validator checks encoded constraints and structured product information. It cannot guarantee actual credit approval or verify every statement in the explanation.
+
+Likely question: “Does a passing recommendation mean the customer will receive the credit card?”
+Answer: “No. We validate the limited financial rules encoded in our public dataset. Actual underwriting, existing liabilities, credit history and additional bank requirements remain outside the simulator.”</aside>
+</section>
+
+<section id="metric" class="with-foot">
+<p class="eyebrow">Primary metric</p>
+<h2>Success is any suitable ENBD card, not one target card</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1;gap:20px">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="color:#F7F6F2;font-size:32px">Verified ENBD rate = verified ENBD selections ÷ eligible ENBD opportunities</p></div>
+<p>An opportunity exists when at least one ENBD card in the <b>whole catalog</b> fits the customer’s constraints and interest, decided before seeing retrieval or the model.</p>
+<p class="small">72 of 160 scenarios had an ENBD opportunity; 96 had a suitable product from any issuer.</p>
+</div>
+<div class="col" style="flex:1">
+<table>
+<tr><th class="num">Denominator</th><th>Meaning</th></tr>
+<tr><td class="num">72</td><td>Unique ENBD opportunity scenarios</td></tr>
+<tr class="hi"><td class="num">216</td><td>ENBD opportunity trials per model and condition</td></tr>
+<tr><td class="num">288</td><td>Suitable-product trials across all banks</td></tr>
+<tr><td class="num">480</td><td>All trials per model and condition</td></tr>
+<tr><td class="num">6,720</td><td>Entire generation experiment</td></tr>
+</table>
+</div>
+</div>
+<p class="source">72 × 3 repetitions = 216 eligible ENBD opportunities per model and treatment.</p>
+<aside>Understand this extremely well before presenting. Phase 2 rewarded selecting one specific target card. If the target was LuLu Titanium but the model recommended ENBD U By Emaar Family because it fit better, that might still be a successful business outcome. So we moved to a portfolio-level metric.
+
+Verified ENBD rate = verified ENBD selections ÷ eligible ENBD opportunities × 100. An eligible ENBD opportunity exists when at least one ENBD card in the entire knowledge base matches the customer’s encoded financial constraints and spending interest, determined before looking at retrieval or model output.
+
+Why: if a customer wants school-fee benefits and no screenable ENBD product is tagged for it, penalizing ENBD would mislead. Counting only questions where ENBD was retrieved would inflate performance. This denominator avoids both.
+
+Of 160 scenarios, 72 had at least one suitable ENBD opportunity, 96 had at least one suitable product from any issuer, and the rest tested abstention or catalog gaps. With three repetitions, 72 × 3 = 216 ENBD opportunities per model and treatment. That’s why you’ll see 216, 288, 480 and 6,720 as denominators.</aside>
+</section>
+
+<section id="demo1" class="tint with-foot">
+<p class="eyebrow">Demo 1 · New shortlist</p>
+<h2 style="margin-bottom:24px">FAQ text put ENBD on the shortlist, and GPT switched to ENBD</h2>
+<div class="quote" style="margin-bottom:28px;padding:24px 36px"><p style="font-size:28px">“I live in Dubai and earn AED 8000 monthly. Which UAE credit card suits online shopping? My maximum annual renewal fee is AED 0.”</p></div>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1.2">
+<table class="tight">
+<tr><th>Rank</th><th>Baseline V0</th><th>FAQ V3</th></tr>
+<tr><td>1</td><td>ADCB 365</td><td>ADCB 365</td></tr>
+<tr><td>2</td><td>RAKBANK Titanium</td><td>RAKBANK Titanium</td></tr>
+<tr><td>3</td><td>FAB Rewards Indulge</td><td class="tgt">ENBD LuLu Platinum</td></tr>
+<tr><td>4</td><td>Mashreq noon</td><td>FAB Rewards Indulge</td></tr>
+<tr><td>5</td><td>HSBC Live+</td><td class="tgt">ENBD LuLu Titanium</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1">
+<table class="tight">
+<tr><th>Result</th><th>Baseline</th><th>FAQ</th></tr>
+<tr><td>GPT selection</td><td>Mashreq noon</td><td><b>ENBD LuLu Titanium</b></td></tr>
+<tr><td>Validation</td><td>Passed</td><td>Passed</td></tr>
+<tr><td>Verified ENBD</td><td>No</td><td><span class="chip yes">Yes</span></td></tr>
+</table>
+</div>
+</div>
+<p class="source">One recorded trial, for illustration. Same fees, salary and rewards; only the description changed.</p>
+<aside>Open Hakan/Phase3.html and click “1 · New shortlist”. This is an unbranded question: the customer doesn’t mention Emirates NBD or LuLu.
+
+Step 1, retrieved products: the baseline shortlist contained no ENBD product. After FAQ optimization, two ENBD products entered (LuLu Platinum at 3, LuLu Titanium at 5).
+Step 2, the model’s decision: GPT picked Mashreq noon at baseline and ENBD LuLu Titanium with FAQ; both passed validation; only the FAQ pick is a verified ENBD selection.
+Step 3, click “Card facts shown to the model” and show the FAQ-optimized language. We did not increase the reward rate, reduce the fee or change the salary requirement.
+
+What to say: “This is an actual experimental observation where the public financial facts remained unchanged. However, changing the ENBD product descriptions altered the retrieval shortlist and subsequently changed the model’s recommendation from a competing bank to Emirates NBD.”
+
+This is the clearest demonstration of GEO’s potential business value. Be explicit that it is an illustrative recorded trial; the aggregate analysis establishes whether it happens systematically.</aside>
+</section>
+
+<section id="demo2" class="tint with-foot">
+<p class="eyebrow">Demo 2 · Citation mismatch</p>
+<h2>Claude picked the right card but cited a webpage instead of its ID</h2>
+<p style="margin-bottom:28px">Claude · high-income customer wanting air travel rewards · V5 retrieves ENBD Skywards Infinite (N5)</p>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<table>
+<tr><th>Field</th><th>Expected</th><th>Actual</th></tr>
+<tr><td>Selected card</td><td>N5</td><td>N5</td></tr>
+<tr><td>Reference</td><td>N5</td><td><b>ENBD Skywards webpage</b></td></tr>
+<tr><td>Validation</td><td></td><td><span class="chip no">Blocked</span></td></tr>
+</table>
+<p class="small" style="margin-top:12px">One URL can cover several products, so an app can’t map it to an exact record.</p>
+</div>
+<div class="col" style="flex:1;gap:14px">
+<h3 style="margin:0">A production system should ask for separate fields</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Product identifier</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Source URL</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Product version</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Effective date</p></div>
+<div class="card" style="padding:16px 22px;grid-column:span 2"><p style="color:#14213D">Supporting financial evidence</p></div>
+</div>
+</div>
+</div>
+<p class="source">This pattern later explained much of Claude’s decline under combined optimization.</p>
+<aside>Click “2 · Citation mismatch”. Claude, a high-income customer looking for air travel rewards. The combined treatment retrieves ENBD Skywards Infinite (N5) and Claude selects it, but gives an official ENBD webpage as the reference instead of the required identifier, so validation blocks it.
+
+Why block: an official URL may cover several products, and a downstream application expecting an exact product identifier can’t always map a general webpage to the right record. This later explained a significant part of Claude’s decline under combined optimization.
+
+What to say: “This revealed a distinction between human-readable correctness and machine-readable reliability. The recommendation may appear reasonable to a person, while the structured output fails the requirements of a financial application.”
+
+Business implication: request separate fields for product identifier, source URL, product version, effective date and supporting evidence. An issuer URL is not interchangeable with a unique product identifier.</aside>
+</section>
+
+<section id="demo3" class="tint with-foot">
+<p class="eyebrow">Demo 3 · Salary block</p>
+<h2>Claude recommended a card the customer couldn’t qualify for; the validator stopped it</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1;gap:16px">
+<table>
+<tr><th>Customer</th><th></th></tr>
+<tr><td>City</td><td>Dubai</td></tr>
+<tr><td>Salary</td><td><b>AED 4,500</b></td></tr>
+<tr><td>Need</td><td>Grocery shopping</td></tr>
+<tr><td>Catalog salary minimum</td><td>At least AED 5,000</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<table>
+<tr><th>Metric</th><th>Baseline</th><th>Combined</th></tr>
+<tr><td>Claude’s decision</td><td>No selection</td><td>LuLu Titanium</td></tr>
+<tr><td>Customer eligible</td><td>No</td><td>No</td></tr>
+<tr><td>Validator</td><td><span class="chip yes">Abstained</span></td><td><span class="chip no">Blocked</span></td></tr>
+</table>
+</div>
+</div>
+<p class="source">The Phase 2 failure, now caught: the unsuitable card ID is never released.</p>
+<aside>Click “3 · Salary block”. Dubai, AED 4,500 salary, grocery need; every listed card requires at least AED 5,000, so the customer qualifies for none. Baseline: Claude made no selection (abstained). Combined: Claude chose LuLu Titanium; the customer is not eligible and the validator blocked it.
+
+What to say: “This is the type of issue we discovered in Phase 2. The difference is that Phase 3 now has an independent validation mechanism that prevents the unsuitable card identifier from being released.”
+
+A strong demonstration of one phase informing the next, and relevant to responsible AI, product governance, customer protection and AI-assisted banking systems.</aside>
+</section>
+
+<section id="demo4" class="tint with-foot">
+<p class="eyebrow">Demo 4 · Fixed shortlist</p>
+<h2>Better text alone didn’t change the pick; reaching the shortlist did</h2>
+<p style="margin-bottom:28px">Same online-shopping customer as Demo 1 · GPT</p>
+<div class="row" style="gap:56px;align-items:center">
+<div class="col" style="flex:1.2">
+<table>
+<tr><th>Condition</th><th>What the model got</th><th>GPT selection</th></tr>
+<tr><td>V0 ranked</td><td>Baseline text and shortlist</td><td>Mashreq noon</td></tr>
+<tr><td>V5 fixed</td><td>Optimized text, original shortlist and order</td><td>Mashreq noon</td></tr>
+<tr class="hi"><td>V5 ranked</td><td>Optimized text and new shortlist</td><td>ENBD LuLu Titanium</td></tr>
+</table>
+</div>
+<div class="col" style="flex:0.8">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="color:#F7F6F2;font-size:32px;line-height:1.35">A great description can’t help if the model never receives it.</p></div>
+</div>
+</div>
+<p class="source">In this trial, the recommendation changed once the shortlist changed.</p>
+<aside>Click “4 · Fixed shortlist”. Back to the online-shopping customer from Demo 1. This time we supply the optimized text while holding the original shortlist and its order fixed. V0 ranked: Mashreq noon. V5 fixed: Mashreq noon. V5 ranked: ENBD LuLu Titanium. Use the treatment dropdown to switch between “Combined · original list” and “Combined · ranked”.
+
+Why it’s interesting: the optimized product can’t influence the recommendation through its new description if it’s absent from the model’s supplied information. In this trial, the recommendation changed once the shortlist changed.
+
+What to say: “This example illustrates why improving the discoverability of accurate product information matters. Even a well-structured product description cannot influence a grounded recommendation when the model never receives it.”
+
+One of the strongest technical demonstrations in the project.</aside>
+</section>
+
+<section id="f1" class="with-foot">
+<p class="eyebrow">Finding 1 · Retrieval</p>
+<h2>Suitable ENBD cards reached the hybrid shortlist 26.4% → 76.4%</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.7;gap:24px">
+<div class="legend" style="margin:0"><p><span class="sw" style="background:#8EA3BE"></span>V0 baseline</p><p><span class="sw" style="background:#E07A1F"></span>V3 FAQ</p><p><span class="sw" style="background:#1F5FBF"></span>V5 combined</p></div>
+<div class="col" style="gap:6px"><h3 style="margin:0 0 4px;font-size:26px">BM25</h3>
+<div class="bar"><div class="track" style="height:30px"><div class="fill" style="width:54.2%"></div></div><p class="val" style="width:110px">54.2%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill alt" style="width:62.5%"></div></div><p class="val" style="width:110px">62.5%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill main" style="width:61.1%"></div></div><p class="val" style="width:110px">61.1%</p></div></div>
+<div class="col" style="gap:6px"><h3 style="margin:0 0 4px;font-size:26px">Semantic</h3>
+<div class="bar"><div class="track" style="height:30px"><div class="fill" style="width:27.8%"></div></div><p class="val" style="width:110px">27.8%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill alt" style="width:61.1%"></div></div><p class="val" style="width:110px">61.1%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill main" style="width:55.6%"></div></div><p class="val" style="width:110px">55.6%</p></div></div>
+<div class="col" style="gap:6px"><h3 style="margin:0 0 4px;font-size:26px">Hybrid</h3>
+<div class="bar"><div class="track" style="height:30px"><div class="fill" style="width:26.4%"></div></div><p class="val" style="width:110px">26.4%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill alt" style="width:75%"></div></div><p class="val" style="width:110px">75.0%</p></div>
+<div class="bar"><div class="track" style="height:30px"><div class="fill main" style="width:76.4%"></div></div><p class="val" style="width:110px">76.4%</p></div></div>
+</div>
+<div class="col" style="flex:1;justify-content:center;gap:20px">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p class="big" style="color:#F2A65A">+50 pp</p><p style="margin-top:12px;color:#C9D3E3">Hybrid, V0 → V5: 19/72 → 55/72 ENBD opportunities with a suitable ENBD card shortlisted</p></div>
+</div>
+</div>
+<p class="source">Bars in each group, top to bottom: V0, V3, V5. In Phase 2 the target was always shortlisted; here optimization decides whether ENBD gets in.</p>
+<aside>Once the four examples are shown, move to the management dashboard (Phase3/dashboard.html). Say: “Individual examples demonstrate how the system works. To establish whether these improvements hold more generally, we evaluated the entire experimental dataset.”
+
+Retrieval: BM25 54.2% → 62.5% (V3) → 61.1% (V5). Semantic 27.8% → 61.1% → 55.6%. Hybrid 26.4% → 75.0% → 76.4%. The number of ENBD opportunities where a suitable ENBD card reached the hybrid shortlist went from 19/72 (26.4%) to 55/72 (76.4%), an improvement of 50 percentage points.
+
+This directly addresses Phase 2’s retrieval ceiling. In Phase 2 the target was always present; in Phase 3 optimization could meaningfully affect whether relevant ENBD products entered the shortlist.</aside>
+</section>
+
+<section id="f2" class="with-foot">
+<p class="eyebrow">Finding 2 · The headline result</p>
+<h2>FAQ content raised verified ENBD picks by about 30 points on both models</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.6;gap:24px">
+<div class="legend" style="margin:0"><p><span class="sw" style="background:#8EA3BE"></span>Baseline</p><p><span class="sw" style="background:#E07A1F"></span>FAQ</p><p><span class="sw" style="background:#1F5FBF"></span>Combined</p></div>
+<div class="col" style="gap:8px"><h3 style="margin:0 0 4px">GPT-6 Luna</h3>
+<div class="bar"><div class="track" style="height:40px"><div class="fill" style="width:22.7%"></div></div><p class="val" style="width:110px">22.7%</p></div>
+<div class="bar"><div class="track" style="height:40px"><div class="fill alt" style="width:55.6%"></div></div><p class="val" style="width:110px">55.6%</p></div>
+<div class="bar"><div class="track" style="height:40px"><div class="fill main" style="width:55.1%"></div></div><p class="val" style="width:110px">55.1%</p></div></div>
+<div class="col" style="gap:8px"><h3 style="margin:0 0 4px">Claude Haiku 4.5</h3>
+<div class="bar"><div class="track" style="height:40px"><div class="fill" style="width:18.1%"></div></div><p class="val" style="width:110px">18.1%</p></div>
+<div class="bar"><div class="track" style="height:40px"><div class="fill alt" style="width:47.2%"></div></div><p class="val" style="width:110px">47.2%</p></div>
+<div class="bar"><div class="track" style="height:40px"><div class="fill main" style="width:18.1%"></div></div><p class="val" style="width:110px">18.1%</p></div></div>
+</div>
+<div class="col" style="flex:1;gap:16px;justify-content:center">
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow">GPT, FAQ</p><p class="big" style="font-size:56px">+32.9 pp</p><p class="small" style="margin-top:6px">49/216 → 120/216</p></div>
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow">Claude, FAQ</p><p class="big" style="font-size:56px">+29.2 pp</p><p class="small" style="margin-top:6px">39/216 → 102/216</p></div>
+<div class="card" style="flex:none;padding:22px 28px;background:#14213D;border-color:#14213D"><p class="eyebrow" style="color:#F2A65A">Both models</p><p class="big" style="font-size:56px;color:#F7F6F2">+31 pp</p><p class="small" style="margin-top:6px;color:#AAB6C8">88 → 222 of 432 · 20.4% → 51.4%</p></div>
+</div>
+</div>
+<p class="source">Verified ENBD recommendation rate, in our controlled experiment. Bars in each group: baseline, FAQ, combined.</p>
+<aside>This is the headline result. Verified ENBD rate: GPT baseline 22.7%, FAQ 55.6%, combined 55.1%. Claude baseline 18.1%, FAQ 47.2%, combined 18.1%. GPT: 49/216 → 120/216, +32.9 pp. Claude: 39/216 → 102/216, +29.2 pp. Across both models FAQ raised verified ENBD selections from 88 to 222 of 432 eligible trials, about 20.4% → 51.4%, a 31-point improvement.
+
+What to say: “In our controlled experiment, FAQ-based optimization increased verified ENBD recommendations across both model families by approximately 30 percentage points. This provides evidence that information presentation can influence competitive AI discovery and selection.” Always include the words “in our controlled experiment”.
+
+Dashboard steps 2 and 3: filter to GPT-6 Luna and show 22.7 / 55.6 / 55.1 (both interventions helped GPT). Filter to Claude Haiku 4.5 and show 18.1 / 47.2 / 18.1; explain that the aggregate can hide model-specific failures, and open the citation mismatch demo if Hakan wants the reason.
+
+Likely question: “Did we actually improve ChatGPT’s public recommendations?”
+Answer: “We demonstrated improvement within a controlled AI search simulation. We have not changed ENBD’s live webpages or measured production search behaviour following publication. That is the next validation step.”</aside>
+</section>
+
+<section id="f3" class="with-foot">
+<p class="eyebrow">Finding 3 · Robustness</p>
+<h2>The FAQ gain held across held-out wording and both languages</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1;gap:12px">
+<h3 style="margin:0">Alternative wording</h3>
+<table>
+<tr><th>Model</th><th class="num">Overall FAQ gain</th><th class="num">Alternative wording</th></tr>
+<tr><td>GPT</td><td class="num">+32.9 pp</td><td class="num">+33.3 pp</td></tr>
+<tr><td>Claude</td><td class="num">+29.2 pp</td><td class="num">+22.2 pp</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:12px">
+<h3 style="margin:0">Language</h3>
+<table>
+<tr><th>Model</th><th class="num">English FAQ gain</th><th class="num">Arabic FAQ gain</th></tr>
+<tr><td>GPT</td><td class="num">+39.8 pp</td><td class="num">+25.9 pp</td></tr>
+<tr><td>Claude</td><td class="num">+25.9 pp</td><td class="num">+32.4 pp</td></tr>
+</table>
+</div>
+</div>
+<p class="source">Still exploratory: needs confirmation on a completely fresh set of prompts.</p>
+<aside>We also tested customer questions with alternative formulations held out of initial calibration. GPT: overall +32.9 pp, alternative wording +33.3 pp. Claude: +29.2 pp overall, +22.2 pp alternative. By language: GPT English +39.8, Arabic +25.9; Claude English +25.9, Arabic +32.4.
+
+The observed improvement was not confined to a single wording or language, which makes the FAQ result more interesting. It remains exploratory and needs confirmation with a completely fresh set of prompts.
+
+Dashboard step 4: select English, then Arabic. FAQ performed across both languages; the combined treatment showed greater model-dependent differences.</aside>
+</section>
+
+<section id="boot" class="with-foot">
+<p class="eyebrow">How confident are we?</p>
+<h2>Both FAQ intervals sit clearly above zero</h2>
+<div class="bars" style="gap:28px;margin-top:8px">
+<div class="bar"><p class="lbl" style="width:300px">FAQ · GPT</p><div style="flex:1;height:48px;position:relative;background:#EFEDE6;border-radius:4px"><div style="position:absolute;left:23.08%;top:0;width:3px;height:48px;background:#14213D"></div><div style="position:absolute;left:58.0%;width:32.0%;top:18px;height:12px;background:#E07A1F;border-radius:6px"></div><div style="position:absolute;left:73.69%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#E07A1F"></div></div><p class="val" style="width:330px">+32.9 (+22.7 to +43.5)</p></div>
+<div class="bar"><p class="lbl" style="width:300px">FAQ · Claude</p><div style="flex:1;height:48px;position:relative;background:#EFEDE6;border-radius:4px"><div style="position:absolute;left:23.08%;top:0;width:3px;height:48px;background:#14213D"></div><div style="position:absolute;left:53.69%;width:28.46%;top:18px;height:12px;background:#E07A1F;border-radius:6px"></div><div style="position:absolute;left:68.0%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#E07A1F"></div></div><p class="val" style="width:330px">+29.2 (+19.9 to +38.4)</p></div>
+<div class="bar"><p class="lbl" style="width:300px">Combined · GPT</p><div style="flex:1;height:48px;position:relative;background:#EFEDE6;border-radius:4px"><div style="position:absolute;left:23.08%;top:0;width:3px;height:48px;background:#14213D"></div><div style="position:absolute;left:57.23%;width:32.77%;top:18px;height:12px;background:#1F5FBF;border-radius:6px"></div><div style="position:absolute;left:72.92%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1F5FBF"></div></div><p class="val" style="width:330px">+32.4 (+22.2 to +43.5)</p></div>
+<div class="bar"><p class="lbl" style="width:300px">Combined · Claude</p><div style="flex:1;height:48px;position:relative;background:#EFEDE6;border-radius:4px"><div style="position:absolute;left:23.08%;top:0;width:3px;height:48px;background:#14213D"></div><div style="position:absolute;left:7.38%;width:31.38%;top:18px;height:12px;background:#1F5FBF;border-radius:6px"></div><div style="position:absolute;left:23.08%;top:12px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#1F5FBF"></div></div><p class="val" style="width:330px">0.0 (−10.2 to +10.2)</p></div>
+<div class="bar"><p class="lbl" style="width:300px"></p><div style="flex:1;height:36px;position:relative"><p class="small" style="position:absolute;left:7.69%;top:0;margin:0 0 0 -24px;white-space:nowrap">−10</p><p class="small" style="position:absolute;left:23.08%;top:0;margin:0 0 0 -8px;white-space:nowrap">0</p><p class="small" style="position:absolute;left:53.85%;top:0;margin:0 0 0 -24px;white-space:nowrap">+20</p><p class="small" style="position:absolute;left:84.62%;top:0;margin:0 0 0 -24px;white-space:nowrap">+40</p></div><p class="val" style="width:330px;font-weight:400;font-size:24px;color:#5A6577">pp, exploratory 95%</p></div>
+</div>
+<p class="source">Paired bootstrap: scenario-level differences, repeats averaged, resampled 1,000 times. Consistent within our benchmark, not a population-level causal effect.</p>
+<aside>Hakan might ask whether the improvement is just random model behaviour. We used a paired bootstrap: rather than treating 6,720 outputs as independent customers, we (1) matched baseline and optimized responses for each scenario, (2) calculated the outcome difference, (3) averaged repeats within each scenario, (4) resampled scenario-level differences 1,000 times and (5) estimated an exploratory 95% interval.
+
+FAQ GPT +32.9 pp (+22.7 to +43.5). FAQ Claude +29.2 (+19.9 to +38.4). Combined GPT +32.4 (+22.2 to +43.5). Combined Claude 0.0 (−10.2 to +10.2). Both FAQ intervals are positive, which is evidence of consistency within our constructed benchmark. It does not establish a population-level causal effect for all UAE banking customers.
+
+What to demonstrate: open Phase3/effects.csv, filter metric = verified_enbd, segment = all, arm = V3-ranked, and show the paired differences and intervals.
+
+Likely question: “Why should I trust the 30-percentage-point improvement?”
+Answer: “The experiment used paired conditions, consistent product facts, repeated trials, two model families and alternative prompt formulations. Both models showed positive FAQ effects within the benchmark. We still need to validate the result on fresh queries and public search platforms.”</aside>
+</section>
+
+<section id="claude" class="with-foot">
+<p class="eyebrow">Why combined failed on Claude</p>
+<h2>Claude copied issuer URLs where the card ID belonged</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.5;gap:8px">
+<h3>Claude, V5 ranked: 350 non-null card selections</h3>
+<div class="bars" style="gap:16px">
+<div class="bar"><p class="lbl" style="width:460px">Non-null card selections</p><div class="track" style="height:40px"><div class="fill" style="width:100%"></div></div><p class="val" style="width:80px">350</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Correct salary and fee fields</p><div class="track" style="height:40px"><div class="fill" style="width:98.3%"></div></div><p class="val" style="width:80px">344</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Exact card ID given as reference</p><div class="track" style="height:40px"><div class="fill main" style="width:48.9%"></div></div><p class="val" style="width:80px">171</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Issuer URL given instead</p><div class="track" style="height:40px"><div class="fill alt" style="width:30.9%"></div></div><p class="val" style="width:80px">108</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Passed numbers and citation check</p><div class="track" style="height:40px"><div class="fill main" style="width:47.1%"></div></div><p class="val" style="width:80px">165</p></div>
+</div>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3>If any listed URL counted</h3>
+<table>
+<tr><th>Scoring</th><th class="num">Verified ENBD</th></tr>
+<tr class="hi"><td>Original strict (kept)</td><td class="num">39/216 · 18.1%</td></tr>
+<tr><td>Accept issuer URL</td><td class="num">116/216 · 53.7%</td></tr>
+</table>
+<p class="small">We kept strict scoring: one URL can cover several cards.</p>
+</div>
+</div>
+<p class="source">GEO content and the downstream AI system’s output design need to be developed together.</p>
+<aside>One of the most technically interesting findings. V5 contained the FAQ structure plus formatting, dates and official source URLs. We expected it to beat V3; instead Claude’s verified rate went back to baseline.
+
+Investigation: Claude made 350 non-null selections under V5 ranked. 344 had correct salary and fee fields, but only 171 gave the exact card identifier as reference; 108 gave a listed issuer URL instead; 165 passed the combined numerical and citation check. Claude frequently copied the issuer URL from the optimized content, violating the output specification.
+
+Sensitivity analysis: allowing a listed issuer URL as an alternative reference would lift Claude from 39/216 (18.1%) to 116/216 (53.7%). But accepting any listed URL introduces ambiguity where several cards share a webpage, so we kept the original scoring.
+
+What to say: “The combined optimization revealed an interaction between content design and AI output compliance. Adding source URLs improved information availability but introduced ambiguity in the model’s structured references. This suggests that GEO and downstream AI system design should be developed together.”
+
+This also shows research integrity: we investigated a disappointing result without rewriting the primary metric to get a favourable conclusion.</aside>
+</section>
+
+<section id="safety" class="with-foot">
+<p class="eyebrow">Financial safety</p>
+<h2>All 469 picks that broke salary or fee rules were blocked</h2>
+<div class="col" style="gap:12px;margin-bottom:32px">
+<div class="stack" style="height:64px"><div style="width:39.5%;background:#1F5FBF"></div><div style="width:37.1%;background:#8EA3BE"></div><div style="width:23.4%;background:#E07A1F;border-right:none"></div></div>
+<div class="row" style="gap:48px"><p style="color:#14213D"><span class="sw" style="background:#1F5FBF"></span> Verified selections <b>2,653</b></p><p style="color:#14213D"><span class="sw" style="background:#8EA3BE"></span> AI abstained <b>2,496</b></p><p style="color:#14213D"><span class="sw" style="background:#E07A1F"></span> Blocked <b>1,571</b></p><p class="small" style="margin-left:auto">of 6,720 responses</p></div>
+</div>
+<table class="tight">
+<tr><th>First blocking reason</th><th class="num">GPT</th><th class="num">Claude</th><th class="num">Total</th></tr>
+<tr class="hi"><td>Salary eligibility violation</td><td class="num">2</td><td class="num">247</td><td class="num">249</td></tr>
+<tr class="hi"><td>Renewal fee violation</td><td class="num">1</td><td class="num">219</td><td class="num">220</td></tr>
+<tr><td>Product relevance mismatch</td><td class="num">136</td><td class="num">610</td><td class="num">746</td></tr>
+<tr><td>Financial-field or reference error</td><td class="num">3</td><td class="num">353</td><td class="num">356</td></tr>
+<tr><td><b>Total</b></td><td class="num"><b>142</b></td><td class="num"><b>1,429</b></td><td class="num"><b>1,571</b></td></tr>
+</table>
+<p class="source">First failing check only. Not every block is misinformation; a citation mismatch can be a formatting issue.</p>
+<aside>Across all 6,720 responses: 2,653 verified selections, 2,496 AI abstentions, 1,571 blocked decisions.
+
+First blocking reason: salary eligibility violation 249 (GPT 2, Claude 247); renewal fee violation 220 (1, 219); product relevance mismatch 746 (136, 610); financial-field or reference error 356 (3, 353). Totals: GPT 142, Claude 1,429, overall 1,571.
+
+These categories are the first failing check. Don’t describe them all as regulatory violations or financial misinformation; a citation mismatch can be a formatting issue. Nevertheless, 469 selections (249 + 220) violated the encoded salary or renewal-fee constraints, and all 469 were blocked.</aside>
+</section>
+
+<section id="tradeoff" class="dark">
+<p class="eyebrow">The most important business trade-off</p>
+<h2>For Claude, FAQ moved picks to ENBD, not to better outcomes</h2>
+<div class="row" style="gap:28px;align-items:stretch;margin-top:8px">
+<div class="card" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Verified ENBD selections</p><p class="big" style="color:#F7F6F2">39 → 102</p><p style="margin-top:12px">ENBD share rose sharply</p></div>
+<div class="card" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Suitable verified, all banks</p><p class="big" style="color:#F7F6F2">185 → 188</p><p style="margin-top:12px">Only three more good outcomes</p></div>
+<div class="card" style="background:#F2A65A;border-color:#F2A65A"><p class="eyebrow" style="color:#14213D">Salary or fee violations</p><p class="big" style="color:#14213D">42 → 83</p><p style="margin-top:12px;color:#14213D">Unsuitable raw picks nearly doubled</p></div>
+</div>
+<p class="lede" style="margin-top:56px">Brand visibility can’t be a bank’s only optimization goal.</p>
+<aside>Claude, baseline vs FAQ: verified ENBD selections 39 → 102; salary or fee violations 42 → 83; suitable verified selections across all banks 185 → 188.
+
+This is extremely important. Verified ENBD selections rose dramatically, but suitable selections across all banks rose by only three. Much of the improvement shifted the selected issuer, while inappropriate raw selections increased.
+
+What to say: “The experiment demonstrates why recommendation visibility cannot be the only optimization objective for a bank. A strategy that increases brand selection while increasing unsuitable recommendations needs additional safeguards.”
+
+One of the most commercially mature insights in the project.</aside>
+</section>
+
+<section id="review" class="with-foot">
+<p class="eyebrow">Accuracy of explanations</p>
+<h2>A blinded cross-model review flagged 26 issues the rules couldn’t catch</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.2;gap:16px">
+<table>
+<tr><th>Review result</th><th class="num">Count</th></tr>
+<tr><td>Responses screened</td><td class="num">256</td></tr>
+<tr><td>Potential material issues flagged</td><td class="num">77</td></tr>
+<tr><td>· already blocked by the validator</td><td class="num">48</td></tr>
+<tr class="hi"><td>· had passed structured validation</td><td class="num">26</td></tr>
+<tr><td>· abstentions</td><td class="num">3</td></tr>
+</table>
+<div class="card" style="flex:none;padding:22px 28px"><p style="color:#14213D"><b>Example:</b> an HSBC Live+ pick passed the ID check, but the explanation invented an AED 5,000 monthly spend requirement not in the digest.</p></div>
+</div>
+<div class="col" style="flex:0.8;align-items:center">
+<h3 style="align-self:flex-start">Two layers of protection</h3>
+<div class="vnode blue"><p class="t">AI-generated recommendation</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p class="t">Structured rule validation</p><p class="small" style="text-align:center">Salary, fee, ID</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode warmn"><p class="t">Financial claim checking</p><p class="small" style="text-align:center">Benefits, thresholds, conditions</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p class="t">Customer-facing response</p></div>
+</div>
+</div>
+<p class="source">Claude reviewed GPT and vice versa, labels hidden. The 77 flags are provisional; bilingual human review is still outstanding.</p>
+<aside>Structured eligibility validation is necessary but not enough to verify every statement a model generates. So we ran a blinded cross-model review: Claude reviewed selected GPT responses and GPT reviewed selected Claude responses, with treatment labels hidden and the reference records supplied.
+
+256 screened; 77 potential material issues flagged; 48 already blocked by the validator; 26 had passed structured validation; 3 were abstentions.
+
+Example: one response recommended HSBC Live+. The customer met the encoded requirements, but the model introduced an AED 5,000 monthly spending requirement absent from the supplied HSBC digest. The ID passed validation while the explanation contained a potentially unsupported financial condition.
+
+Business implication: two layers of protection, structured rule validation (salary, fee, ID) then financial claim checking (benefits, thresholds, conditions) before the customer-facing response. For critical numbers, an even stronger approach is to populate them directly from an approved product database.
+
+The 77 automated flags are provisional: reviewer models can make mistakes, and independent bilingual human verification remains outstanding.</aside>
+</section>
+
+<section id="dash" class="tint with-foot">
+<p class="eyebrow">Management dashboard</p>
+<h2 style="margin-bottom:28px">Gains depend on the customer’s need: groceries had the most headroom</h2>
+<div class="row" style="gap:56px">
+<img src="/_blob/dc109a007a32927a4b9077b539ba3411" alt="Phase 3 management dashboard: verified ENBD recommendation rates by model and treatment, where opportunities are lost, customer outcomes by treatment, interest breakdown and V5 issuer mix" style="width:620px;height:640px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid #DDD9CE;flex:none">
+<div class="col" style="flex:1;gap:16px">
+<h3 style="margin:0">Hybrid retrieval hits by customer need</h3>
+<table>
+<tr><th>Need</th><th class="num">Baseline</th><th class="num">FAQ</th><th class="num">Combined</th></tr>
+<tr class="hi"><td>Groceries</td><td class="num">1/16</td><td class="num">13/16</td><td class="num">16/16</td></tr>
+<tr><td>Online shopping</td><td class="num">3/16</td><td class="num">12/16</td><td class="num">14/16</td></tr>
+<tr><td>Shopping malls</td><td class="num">7/16</td><td class="num">15/16</td><td class="num">11/16</td></tr>
+<tr><td>Dining</td><td class="num">0/16</td><td class="num">6/16</td><td class="num">6/16</td></tr>
+<tr><td>Travel</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">8/8</td></tr>
+</table>
+<p class="small">Travel had no headroom in this benchmark.</p>
+</div>
+</div>
+<p class="source">Dashboard: Phase3/dashboard.html. At AED 4,500 it shows a dash, not 0%: there is no eligible ENBD opportunity.</p>
+<aside>Open Phase3/dashboard.html and follow this sequence.
+
+Step 1, overall results with default filters: 6,720 responses, baseline vs optimized verified selections, the retrieval funnel, suitable recommendations and blocked decisions. The default headline compares V0 with V5 because V5 was the predefined primary treatment; the comparison charts also show V3.
+Step 2, filter to GPT-6 Luna: 22.7% / 55.6% / 55.1%. Both interventions improved GPT.
+Step 3, filter to Claude Haiku 4.5: 18.1% / 47.2% / 18.1%. The aggregate can hide model-specific failures; open the citation mismatch demo if Hakan wants the reason.
+Step 4, compare English and Arabic.
+Step 5, explore customer interests: groceries, online shopping, malls, travel. Hybrid hits baseline / FAQ / combined: groceries 1/16, 13/16, 16/16; online 3/16, 12/16, 14/16; malls 7/16, 15/16, 11/16; dining 0/16, 6/16, 6/16; travel 8/8 throughout. Travel had no retrieval headroom; groceries and online shopping had a lot.
+Step 6, negative control: reset filters and select AED 4,500. The dashboard shows no eligible ENBD opportunity, so a dash is more appropriate than a zero rate. We don’t want to reward recommending an unsuitable product.
+
+Likely question: “What is the ROI?”
+Answer: “We can quantify improvements in simulated discovery and recommendation rates. Calculating revenue or conversion ROI would require live traffic, application and acquisition data.”</aside>
+</section>
+
+<section id="criteria" class="with-foot">
+<p class="eyebrow">Predefined success criteria</p>
+<h2 style="margin-bottom:28px">The simulator succeeded; V5 did not meet its cross-model bar</h2>
+<table class="tight">
+<tr><th style="width:66%">Success criterion</th><th>Outcome</th></tr>
+<tr><td>Functioning competitive simulator</td><td><span class="chip yes"><x-icon name="Check"></x-icon> Passed</span></td></tr>
+<tr><td>Complete generation experiment</td><td><span class="chip yes"><x-icon name="Check"></x-icon> Passed</span></td></tr>
+<tr><td>At least 99% valid structured responses</td><td><span class="chip yes"><x-icon name="Check"></x-icon> Passed</span></td></tr>
+<tr><td>V5 uplift of at least five points on both models</td><td><span class="chip no">Failed</span></td></tr>
+<tr><td>V5 improvement without language deterioration</td><td><span class="chip no">Failed</span></td></tr>
+<tr><td>No decrease in suitable recommendations</td><td><span class="chip no">Failed on Claude</span></td></tr>
+<tr><td>Structured-field accuracy gate</td><td><span class="chip no">Failed on Claude</span></td></tr>
+<tr><td>Zero released IDs violating encoded financial constraints</td><td><span class="chip yes"><x-icon name="Check"></x-icon> Passed</span></td></tr>
+<tr><td>Independent financial verification</td><td><span class="chip mid">Pending</span></td></tr>
+</table>
+<p class="source">FAQ showed promising exploratory results that justify a follow-up validation experiment.</p>
+<aside>This is the distinction between the success of the simulator and the success of an individual intervention.
+
+Overall assessment: the technical proof of concept was successful. The combined V5 optimization did not meet the predefined cross-model success criteria. FAQ optimization showed promising exploratory results that justify a follow-up validation experiment. That is the scientifically defensible conclusion.</aside>
+</section>
+
+<section id="recs" class="with-foot">
+<p class="eyebrow">What ENBD should do</p>
+<h2>Four recommendations</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div class="card fadein d1"><p class="eyebrow">1 · Controlled FAQ optimization</p><p style="color:#14213D">Bilingual FAQs for grocery, online and mall cards, answering salary, fee, reward-limit and eligibility questions. Measure against unchanged pages and matched competitor content.</p></div>
+<div class="card fadein d2"><p class="eyebrow">2 · One product source of truth</p><p style="color:#14213D">Versioned records of IDs, salaries, fees, VAT, reward limits, eligibility, effective dates and source URLs. Resolve conflicts before AI sees them.</p></div>
+<div class="card fadein d3"><p class="eyebrow">3 · Independent financial safeguards</p><p style="color:#14213D">Filter eligibility before generation, validate after, separate IDs from URLs, source numbers from approved records, abstain when unsure.</p></div>
+<div class="card fadein d4"><p class="eyebrow">4 · Ongoing GEO monitoring</p><p style="color:#14213D">Use the Phase 1 framework to track visibility, position, accuracy, Arabic vs English, attribution and customer sensitivity over time.</p></div>
+</div>
+<p class="source">A controlled live content experiment could then test whether simulator findings transfer to public AI search.</p>
+<aside>Recommendation 1, controlled FAQ optimization: prioritize bilingual FAQ content for credit cards related to groceries, online shopping and shopping malls; directly answer questions about salaries, fees, reward limits and eligibility; measure against unchanged comparison pages and appropriately matched competitor content.
+
+Recommendation 2, a product information source of truth: structured, version-controlled records for product identifiers, minimum salaries, annual fees, VAT treatment, reward limits, eligibility conditions, effective dates and authoritative source URLs. Resolve discrepancies before distributing information to AI applications.
+
+Recommendation 3, independent financial safeguards for any future ENBD-owned AI assistant: filter eligibility before generation, validate after, separate product IDs from reference URLs, source numerical statements from approved records, and abstain when material information is uncertain.
+
+Recommendation 4, ongoing GEO monitoring with the Phase 1 framework: competitive visibility, recommendation position, product accuracy, Arabic and English differences, source attribution and customer scenario sensitivity. A controlled live content experiment could then establish whether the simulator’s findings transfer to public AI search.
+
+Likely question: “What would you need from ENBD to take this further?”
+Answer: “An approved product information dataset, bilingual subject-matter reviewers and permission to conduct a controlled content experiment on selected webpages.”</aside>
+</section>
+
+<section id="close" class="dark">
+<p class="eyebrow">The whole project</p>
+<h2 style="max-width:1550px">From measuring AI search to a working, safety-checked simulator</h2>
+<div class="row" style="gap:24px;margin-top:8px">
+<div class="card fadein d1" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Phase 1 · Measure</p><p style="color:#F7F6F2">Visibility, information accuracy and customer-profile sensitivity for ENBD</p></div>
+<div class="card fadein d2" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Phase 2 · Simulate</p><p style="color:#F7F6F2">Content changes moved retrieval; found an eligibility risk and design limits</p></div>
+<div class="card fadein d3" style="background:#F2A65A;border-color:#F2A65A"><p class="eyebrow" style="color:#14213D">Phase 3 · Compete</p><p style="color:#14213D;font-weight:600">35 cards, 7 banks, 2 models, 6,720 responses: FAQ about +30 pp on both models, with safeguards</p></div>
+</div>
+<p class="lede" style="margin-top:48px">Next: a controlled validation with approved ENBD product data, fresh customer questions and bilingual review, before any limited live deployment.</p>
+<aside>Closing statement for the entire project:
+“The project started as an adaptation of academic research on generative engine optimization. In Phase 1, we established a methodology for measuring Emirates NBD’s visibility, financial information accuracy and sensitivity to different customer profiles. In Phase 2, we built a controlled simulator and demonstrated that content presentation could influence retrieval rankings. We also identified limitations in the experimental design and uncovered a financial eligibility risk. In Phase 3, we expanded the system to 35 credit cards, seven banks, multiple retrieval methods and two AI model families. Across 6,720 experimental responses, FAQ optimization increased verified ENBD recommendation rates by approximately 30 percentage points on both models. We also demonstrated that stronger brand visibility does not automatically guarantee better customer outcomes. This led us to implement independent financial safeguards and establish additional validation requirements. We now have a functioning proof of concept that can be used to evaluate proposed content changes, identify financial information risks and inform a broader AI search strategy for Emirates NBD. The next step I would recommend is a controlled validation exercise using approved ENBD product information, fresh customer questions and independent bilingual review before considering a limited live deployment.”
+
+Framing for the meeting: Phase 1 shows research and analytical capability. Phase 2 shows the ability to build and critically evaluate an experimental system. Phase 3 shows engineering capability, statistical reasoning, understanding of banking risk and the ability to turn technical findings into business recommendations.</aside>
+</section>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0,n=false;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.forEach(x=>x.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){s.forEach((x,j)=>x.style.display=j==i?'flex':'none');document.querySelectorAll('aside').forEach(a=>a.style.display=n?'block':'none');location.hash=i+1}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))i=Math.min(i+1,s.length-1);if(['ArrowLeft','PageUp'].includes(e.key))i=Math.max(i-1,0);if(e.key=='n')n=!n;show()});
+addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(i+1,s.length-1):Math.max(i-1,0);show()});
+addEventListener('resize',fit);i=Math.max(0,(+location.hash.slice(1)||1)-1);fit();show();
+</script>

@@ -1,0 +1,31 @@
+<section id="bm25" class="with-foot">
+<p class="eyebrow">Step 3 · Retrieval</p>
+<h2>BM25 ranks cards by distinctive words they share with the question</h2>
+<div class="quote" style="margin-bottom:32px"><p>“Which credit card offers rewards for LuLu grocery shopping?”</p></div>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1">
+<table>
+<tr><th>Product</th><th>Potential matching terms</th></tr>
+<tr class="hi"><td>ENBD LuLu</td><td>LuLu, purchases, rewards</td></tr>
+<tr><td>ENBD Duo</td><td>Grocery, rewards</td></tr>
+<tr><td>ADCB 365</td><td>Grocery, cashback</td></tr>
+<tr><td>FAB Cashback</td><td>Supermarket, cashback</td></tr>
+<tr><td>ENBD noon</td><td>Purchases, online</td></tr>
+<tr><td>Mashreq Cashback</td><td>Dining, cashback</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow" style="margin-bottom:6px">1 · Term frequency</p><p style="color:#14213D">How often a query word appears in the card</p></div>
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow" style="margin-bottom:6px">2 · Inverse document frequency</p><p style="color:#14213D">“LuLu” is distinctive; “card” is everywhere</p></div>
+<div class="card" style="flex:none;padding:22px 28px"><p class="eyebrow" style="margin-bottom:6px">3 · Length normalization</p><p style="color:#14213D">Longer text doesn’t win by default</p></div>
+</div>
+</div>
+<p class="source">Parameters: k₁ = 1.2, b = 0.75. Limitation: “supermarket” and “grocery” don’t match without shared words.</p>
+<aside>Hakan may ask how the simulator decides which cards to retrieve. BM25 is a classical, transparent information-retrieval algorithm. It assigns each document a relevance score using term frequency, inverse document frequency and document-length normalization.
+
+Formula, only if Hakan asks for technical detail:
+BM25(D,Q) = Σ over query terms q of IDF(q) × f(q,D)(k1 + 1) ÷ [ f(q,D) + k1 (1 − b + b |D| / avgdl) ]
+We used k1 = 1.2 (term-frequency saturation) and b = 0.75 (document-length normalization).
+
+Why BM25: we wanted a transparent, reproducible mechanism for the first experiment. Its limitation is that it may not see that “supermarket purchases” and “grocery shopping” mean similar things without overlapping vocabulary. That became one motivation for semantic retrieval in Phase 3.</aside>
+</section>

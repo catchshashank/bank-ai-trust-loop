@@ -1,0 +1,20 @@
+<section id="bm25">
+<p class="eyebrow">Retrieval 1 · BM25</p>
+<h2>Keyword search misses needs described in different words</h2>
+<div class="quote"><p>“Which credit card is suitable for my weekly supermarket purchases?”</p></div>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.2">
+<table>
+<tr><th>Customer terminology</th><th>Product terminology</th></tr>
+<tr><td>Supermarket purchases</td><td>Grocery expenditure</td></tr>
+<tr><td>Eating out</td><td>Restaurant dining</td></tr>
+<tr><td>Flights</td><td>Airline rewards</td></tr>
+<tr><td>School fees</td><td>Tuition payments</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D"><p style="color:#F7F6F2;font-size:32px;line-height:1.35">BM25 rewards shared words like “supermarket” and “purchases”, so it can miss these pairs. That is why we added semantic retrieval.</p></div>
+</div>
+</div>
+<aside>BM25 is familiar from Phase 2: it searches for products whose descriptions contain the query terms. For “Which credit card is suitable for my weekly supermarket purchases?”, cards whose descriptions contain supermarket, purchases and credit card may score higher. But another product may describe exactly the same need in different vocabulary (supermarket purchases vs grocery expenditure, eating out vs restaurant dining, flights vs airline rewards, school fees vs tuition payments). BM25 may miss those relationships, which is why we added semantic retrieval.</aside>
+</section>

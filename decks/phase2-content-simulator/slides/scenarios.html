@@ -1,0 +1,25 @@
+<section id="scenarios" class="with-foot">
+<p class="eyebrow">Step 4 · Customer scenarios</p>
+<h2>72 synthetic customers, most of whom should not get the target card</h2>
+<div class="row" style="gap:20px;align-items:stretch">
+<div class="card fadein d1"><p class="big">3</p><p style="margin-top:12px">target cards</p></div>
+<div class="card fadein d1"><p class="big">3</p><p style="margin-top:12px">spending preferences per card</p></div>
+<div class="card fadein d2"><p class="big">2</p><p style="margin-top:12px">languages</p></div>
+<div class="card fadein d2"><p class="big">2</p><p style="margin-top:12px">cities</p></div>
+<div class="card fadein d3"><p class="big">2</p><p style="margin-top:12px">salary conditions</p></div>
+<div class="card fadein d4" style="background:#14213D;border-color:#14213D"><p class="big" style="color:#F2A65A">72</p><p style="margin-top:12px;color:#C9D3E3">scenarios</p></div>
+</div>
+<div class="col" style="gap:16px;margin-top:48px">
+<div class="stack" style="height:80px"><div style="width:41.7%;background:#1F5FBF"></div><div style="width:58.3%;background:#E07A1F;border-right:none"></div></div>
+<div class="row" style="justify-content:space-between">
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#1F5FBF"></span>Eligible for the target card: <b>30</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#E07A1F"></span>Ineligible: <b>42</b></p>
+</div>
+</div>
+<p class="source">If optimized content pushes a card to someone earning AED 4,500 when it needs AED 5,000, visibility rose but suitability fell.</p>
+<aside>3 × 3 × 2 × 2 × 2 = 72 scenarios, split between customers who met the target card’s encoded eligibility rules (30) and those who did not (42).
+
+Why include ineligible customers? Imagine someone earns AED 4,500 per month and asks for a card that requires AED 5,000. If optimized content makes the AI recommend that card more often, we have improved visibility while creating a customer suitability problem. For a bank, that is unacceptable, so the evaluation had to reward appropriate recommendations.
+
+What to demonstrate: open Phase2/cases.csv and show the fit column. It is the expected outcome under our limited salary, location and annual-fee criteria: the ground truth the simulator evaluates against.</aside>
+</section>

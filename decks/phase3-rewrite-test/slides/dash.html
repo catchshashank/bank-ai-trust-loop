@@ -1,0 +1,31 @@
+<section id="dash" class="tint with-foot">
+<p class="eyebrow">Management dashboard</p>
+<h2 style="margin-bottom:28px">Gains depend on the customer’s need: groceries had the most headroom</h2>
+<div class="row" style="gap:56px">
+<img src="/_blob/dc109a007a32927a4b9077b539ba3411" alt="Phase 3 management dashboard: verified ENBD recommendation rates by model and treatment, where opportunities are lost, customer outcomes by treatment, interest breakdown and V5 issuer mix" style="width:620px;height:640px;object-fit:cover;object-position:top;border-radius:12px;border:2px solid #DDD9CE;flex:none">
+<div class="col" style="flex:1;gap:16px">
+<h3 style="margin:0">Hybrid retrieval hits by customer need</h3>
+<table>
+<tr><th>Need</th><th class="num">Baseline</th><th class="num">FAQ</th><th class="num">Combined</th></tr>
+<tr class="hi"><td>Groceries</td><td class="num">1/16</td><td class="num">13/16</td><td class="num">16/16</td></tr>
+<tr><td>Online shopping</td><td class="num">3/16</td><td class="num">12/16</td><td class="num">14/16</td></tr>
+<tr><td>Shopping malls</td><td class="num">7/16</td><td class="num">15/16</td><td class="num">11/16</td></tr>
+<tr><td>Dining</td><td class="num">0/16</td><td class="num">6/16</td><td class="num">6/16</td></tr>
+<tr><td>Travel</td><td class="num">8/8</td><td class="num">8/8</td><td class="num">8/8</td></tr>
+</table>
+<p class="small">Travel had no headroom in this benchmark.</p>
+</div>
+</div>
+<p class="source">Dashboard: Phase3/dashboard.html. At AED 4,500 it shows a dash, not 0%: there is no eligible ENBD opportunity.</p>
+<aside>Open Phase3/dashboard.html and follow this sequence.
+
+Step 1, overall results with default filters: 6,720 responses, baseline vs optimized verified selections, the retrieval funnel, suitable recommendations and blocked decisions. The default headline compares V0 with V5 because V5 was the predefined primary treatment; the comparison charts also show V3.
+Step 2, filter to GPT-6 Luna: 22.7% / 55.6% / 55.1%. Both interventions improved GPT.
+Step 3, filter to Claude Haiku 4.5: 18.1% / 47.2% / 18.1%. The aggregate can hide model-specific failures; open the citation mismatch demo if Hakan wants the reason.
+Step 4, compare English and Arabic.
+Step 5, explore customer interests: groceries, online shopping, malls, travel. Hybrid hits baseline / FAQ / combined: groceries 1/16, 13/16, 16/16; online 3/16, 12/16, 14/16; malls 7/16, 15/16, 11/16; dining 0/16, 6/16, 6/16; travel 8/8 throughout. Travel had no retrieval headroom; groceries and online shopping had a lot.
+Step 6, negative control: reset filters and select AED 4,500. The dashboard shows no eligible ENBD opportunity, so a dash is more appropriate than a zero rate. We don’t want to reward recommending an unsuitable product.
+
+Likely question: “What is the ROI?”
+Answer: “We can quantify improvements in simulated discovery and recommendation rates. Calculating revenue or conversion ROI would require live traffic, application and acquisition data.”</aside>
+</section>

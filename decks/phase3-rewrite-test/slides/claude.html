@@ -1,0 +1,35 @@
+<section id="claude" class="with-foot">
+<p class="eyebrow">Why combined failed on Claude</p>
+<h2>Claude copied issuer URLs where the card ID belonged</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.5;gap:8px">
+<h3>Claude, V5 ranked: 350 non-null card selections</h3>
+<div class="bars" style="gap:16px">
+<div class="bar"><p class="lbl" style="width:460px">Non-null card selections</p><div class="track" style="height:40px"><div class="fill" style="width:100%"></div></div><p class="val" style="width:80px">350</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Correct salary and fee fields</p><div class="track" style="height:40px"><div class="fill" style="width:98.3%"></div></div><p class="val" style="width:80px">344</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Exact card ID given as reference</p><div class="track" style="height:40px"><div class="fill main" style="width:48.9%"></div></div><p class="val" style="width:80px">171</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Issuer URL given instead</p><div class="track" style="height:40px"><div class="fill alt" style="width:30.9%"></div></div><p class="val" style="width:80px">108</p></div>
+<div class="bar"><p class="lbl" style="width:460px">Passed numbers and citation check</p><div class="track" style="height:40px"><div class="fill main" style="width:47.1%"></div></div><p class="val" style="width:80px">165</p></div>
+</div>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3>If any listed URL counted</h3>
+<table>
+<tr><th>Scoring</th><th class="num">Verified ENBD</th></tr>
+<tr class="hi"><td>Original strict (kept)</td><td class="num">39/216 · 18.1%</td></tr>
+<tr><td>Accept issuer URL</td><td class="num">116/216 · 53.7%</td></tr>
+</table>
+<p class="small">We kept strict scoring: one URL can cover several cards.</p>
+</div>
+</div>
+<p class="source">GEO content and the downstream AI system’s output design need to be developed together.</p>
+<aside>One of the most technically interesting findings. V5 contained the FAQ structure plus formatting, dates and official source URLs. We expected it to beat V3; instead Claude’s verified rate went back to baseline.
+
+Investigation: Claude made 350 non-null selections under V5 ranked. 344 had correct salary and fee fields, but only 171 gave the exact card identifier as reference; 108 gave a listed issuer URL instead; 165 passed the combined numerical and citation check. Claude frequently copied the issuer URL from the optimized content, violating the output specification.
+
+Sensitivity analysis: allowing a listed issuer URL as an alternative reference would lift Claude from 39/216 (18.1%) to 116/216 (53.7%). But accepting any listed URL introduces ambiguity where several cards share a webpage, so we kept the original scoring.
+
+What to say: “The combined optimization revealed an interaction between content design and AI output compliance. Adding source URLs improved information availability but introduced ambiguity in the model’s structured references. This suggests that GEO and downstream AI system design should be developed together.”
+
+This also shows research integrity: we investigated a disappointing result without rewriting the primary metric to get a favourable conclusion.</aside>
+</section>

@@ -1,0 +1,32 @@
+<section id="pipeline" class="with-foot">
+<p class="eyebrow">Experimental architecture</p>
+<h2>One automated pipeline feeds all three objectives</h2>
+<div class="pipe">
+<div class="stage fadein d1" style="width:200px"><div class="node"><p class="t">Customer scenarios</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d2" style="width:200px"><div class="node"><p class="t">Controlled prompts</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d3" style="width:250px">
+<div class="node blue"><p class="t">AI search engines</p><p>OpenAI<br>Gemini<br>Claude<br>Perplexity</p></div>
+<div class="node warmn"><p class="t">Google Search</p><p>Baseline</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d4" style="width:270px">
+<div class="node"><p class="t">AI outputs</p><p>Recommendations<br>Citations<br>Product information</p></div>
+<div class="node warmn"><p class="t">Organic URLs</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d5" style="width:200px"><div class="node"><p class="t">Data extraction</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d6" style="width:200px">
+<div class="node blue"><p class="t">Visibility</p></div>
+<div class="node blue"><p class="t">Accuracy</p></div>
+<div class="node blue"><p class="t">Bias</p></div>
+</div>
+</div>
+<p class="source">Responses collected by API, keeping the original answers, cited sources and usage metadata for later analysis.</p>
+<aside>This is the pipeline to be able to draw on a whiteboard: customer scenarios become controlled prompts; each prompt goes to four AI search engines (OpenAI, Gemini, Claude, Perplexity) and to Google Search; we capture recommendations, citations and product information from the AI side and organic URLs from Google; a data-extraction step then feeds the three objectives: visibility, accuracy and bias.
+
+Likely question: “Why did you use APIs instead of just asking ChatGPT manually?”
+Answer: APIs allowed us to automate standardized requests, preserve response metadata, collect citations and conduct hundreds of comparable observations. Consumer interfaces may produce different results.</aside>
+</section>

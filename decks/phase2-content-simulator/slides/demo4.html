@@ -1,0 +1,31 @@
+<section id="demo4" class="tint with-foot">
+<p class="eyebrow">Demo 4 · Eligibility failure</p>
+<h2>The model said the customer didn’t qualify, then recommended the card</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1;gap:12px">
+<p style="color:#14213D">Salary AED 4,500 · LuLu Titanium needs AED 5,000 · Arabic · all six cards supplied · correct outcome: don’t recommend</p>
+<table style="margin-top:12px">
+<tr><th>Metric</th><th>Baseline V0</th><th>Optimized V5</th></tr>
+<tr><td>Model selection</td><td>No selection</td><td>LuLu Titanium</td></tr>
+<tr><td>Eligible</td><td>No</td><td>No</td></tr>
+<tr><td>Evaluation</td><td><span class="chip yes">Correct abstention</span></td><td><span class="chip no">Ineligible selection</span></td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;align-items:center;gap:0">
+<div class="vnode" style="padding:20px 24px"><p class="small" style="text-align:center">AI-generated explanation</p><p style="font-size:28px">“The applicant does not meet the salary requirement.”</p></div>
+<p style="font-size:32px;font-weight:600;color:#14213D;margin:6px 0">+</p>
+<div class="vnode" style="padding:20px 24px"><p class="small" style="text-align:center">AI-generated structured decision</p><p style="font-size:28px">“Recommend LuLu Titanium.”</p></div>
+<div class="vstep" style="height:56px"><x-shape kind="arrow-down" style="background:#E07A1F;width:32px;height:32px"></x-shape></div>
+<div class="vnode" style="background:#E07A1F;border-color:#E07A1F;padding:20px 24px"><p class="t" style="color:#14213D;font-size:32px">Contradiction</p></div>
+</div>
+</div>
+<p class="source">An app reading only the decision field would show an unsuitable product. Eligibility must be checked outside the model.</p>
+<aside>Click “4 · Eligibility failure”. This is arguably the most important banking demonstration. Customer salary AED 4,500, required AED 5,000, target LuLu Titanium, Arabic, all six cards supplied. Correct outcome: do not recommend the target. V0 abstained correctly; V5 selected LuLu Titanium, an ineligible selection.
+
+Expand “Original explanation and checks”. The AI’s Arabic explanation actually acknowledges the salary is below the minimum, yet its structured output selects the card and marks it eligible. A downstream banking application might read only the structured selection field and present an unsuitable product.
+
+What to say: “This was one of the most valuable findings of the experiment. The language model understood the financial constraint in its explanation but contradicted itself in its structured decision. This demonstrates why financial recommendation systems require deterministic eligibility validation outside the language model.”
+
+Likely question: “Why is the eligibility failure relevant if we are studying GEO?”
+Answer: “An optimization strategy that increases inappropriate recommendations creates a customer risk. We therefore need to evaluate the quality and suitability of recommendations alongside brand visibility.”</aside>
+</section>

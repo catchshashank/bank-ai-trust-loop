@@ -1,0 +1,512 @@
+<!doctype html><meta charset="utf-8"><title>Phase 1: Measuring ENBD&#x27;s AI search visibility</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"><style>section{padding:128px;background:#F7F6F2;color:#14213D;font-family:'Inter',Arial,sans-serif;box-sizing:border-box;display:flex;flex-direction:column}
+section.dark{background:#14213D;color:#F7F6F2}
+section.tint{background:#ECEAE3}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0;color:#14213D}
+.dark h1,.dark h2,.dark h3{color:#F7F6F2}
+h1{font-size:96px;line-height:1.05;font-weight:700}
+h2{font-size:56px;line-height:1.1;font-weight:700;margin-bottom:48px}
+h3{font-size:32px;line-height:1.2;font-weight:600;margin-bottom:12px}
+p{font-size:28px;line-height:1.4;margin:0;color:#3D4A5C}
+.dark p{color:#C9D3E3}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#1F5FBF;margin:0 0 16px}
+.dark .eyebrow{color:#F2A65A}
+.lede{font-size:32px;line-height:1.4;max-width:1300px}
+.small{font-size:24px;line-height:1.4;color:#5A6577}
+.dark .small{color:#AAB6C8}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6577}
+.with-foot{padding:128px 128px 160px}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column}
+.card{background:#FFFFFF;border:2px solid #DDD9CE;border-radius:12px;padding:36px;box-sizing:border-box;flex:1}
+.card .big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#1F5FBF;line-height:1}
+.quote{background:#14213D;border-radius:12px;padding:36px 44px;box-sizing:border-box;margin-bottom:40px}
+.quote p{color:#F7F6F2;font-size:32px;font-style:italic}
+.accent{color:#1F5FBF}
+.warm{color:#B5560C}
+.dark .warm{color:#F2A65A}
+/* tables */
+table{border-collapse:collapse;width:100%}
+th{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;text-align:left;color:#5A6577;font-weight:600;padding:12px 16px;border-bottom:3px solid #14213D}
+td{font-size:26px;padding:14px 16px;border-bottom:1px solid #D6D2C6;color:#14213D;line-height:1.3}
+td.num,th.num{text-align:right}
+tr.hi td{font-weight:600;background:#E3ECF9}
+/* bar charts */
+.bars{display:flex;flex-direction:column;gap:22px}
+.bar{display:flex;align-items:center;gap:24px}
+.bar .lbl{width:280px;font-size:28px;margin:0;color:#14213D;white-space:nowrap}
+.bar .track{flex:1;height:52px;background:#E3E0D6;border-radius:4px;overflow:hidden}
+.bar .fill{height:100%;background:#8EA3BE;border-radius:4px;transform-origin:left center;animation:grow .9s ease-out both}
+.bar .fill.main{background:#1F5FBF}
+.bar .fill.alt{background:#E07A1F}
+.bar .val{width:230px;font-size:28px;font-weight:600;margin:0;text-align:right;color:#14213D;white-space:nowrap}
+@keyframes grow{from{transform:scaleX(0)}}
+.legend{display:flex;gap:36px;margin-top:8px}
+.legend p{font-size:24px;display:flex;align-items:center;gap:12px;color:#14213D}
+.sw{display:inline-block;width:24px;height:24px;border-radius:4px}
+/* stacked bar */
+.stack{display:flex;height:72px;border-radius:6px;overflow:hidden;width:100%}
+.stack div{height:100%;box-sizing:border-box;border-right:3px solid #F7F6F2}
+/* chips */
+.chip{display:inline-block;font-size:24px;font-weight:600;padding:6px 16px;border-radius:999px;margin:0}
+.chip.yes{background:#D7E6FA;color:#123E7C}
+.chip.no{background:#FBDDC6;color:#7A3A06}
+.chip.mid{background:#E6E3DA;color:#3D4A5C}
+/* pipeline */
+.pipe{display:flex;align-items:center;justify-content:space-between;flex:1}
+.stage{display:flex;flex-direction:column;gap:16px}
+.node{background:#FFFFFF;border:2px solid #14213D;border-radius:10px;padding:18px 16px;box-sizing:border-box}
+.node p{font-size:24px;line-height:1.3;color:#14213D;margin:0}
+.node p.t{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:26px}
+.node.blue{background:#1F5FBF;border-color:#1F5FBF}
+.node.blue p{color:#F7F6F2}
+.node.warmn{background:#FBE7D6;border-color:#E07A1F}
+.arrow{width:40px;height:32px;flex:none}
+.fadein{animation:fadein .6s ease-out both}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d6{animation-delay:.6s}
+.fragment{opacity:0;transition:opacity .5s ease}
+.fragment.visible{opacity:1}
+
+body{margin:0;background:#111;overflow:hidden}section{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}aside{position:absolute;left:0;right:0;bottom:0;max-height:45%;overflow:auto;background:#fffbe6;color:#222;font:20px/1.4 Arial;padding:16px 24px;white-space:pre-wrap;z-index:9}</style><section id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">Emirates NBD · AI search research · Phase 1</p>
+<h1 style="max-width:1400px;margin-bottom:40px">Measuring ENBD’s visibility in AI search</h1>
+<p class="lede">How four AI assistants and Google recommend UAE banks: 720 AI responses and 180 Google searches across current accounts, credit cards and personal loans.</p>
+<aside>Run of show (about 5 to 7 minutes):
+0:00–0:45 Business problem: AI is becoming a banking discovery channel.
+0:45–1:30 Original paper: the project has an academic foundation.
+1:30–2:15 Experiment pipeline: we built a reproducible measurement system.
+2:15–3:30 Interactive city comparison: customer attributes influence visibility.
+3:30–4:30 Competitive results: credit cards are the closest contest.
+4:30–5:30 Financial accuracy example: product information consistency matters.
+5:30–6:15 Google overlap: AI search requires independent monitoring.
+6:15–7:00 Research conclusion: we identified an opportunity to intervene.
+
+Keep open before the meeting: Hakan/Phase1.html (interactive demo), ENBD_research/ENBD_AI_Search.pdf (report), chen-2025-geo-dominate-ai-search.pdf (paper), ENBD_pilot/full/selected.csv (responses), ENBD_research/mentions.csv (competitive analysis).</aside>
+</section>
+
+<section id="problem">
+<p class="eyebrow">The business problem</p>
+<h2>Customers now ask AI which bank to choose</h2>
+<div class="quote"><p>“I’ve recently moved to the UAE. Which bank should I open an account with?”</p></div>
+<p style="margin-bottom:32px">The answer might name ADCB or FAB and never mention ENBD, or recommend an ENBD product with the wrong fee. That gives three research objectives.</p>
+<div class="row" style="flex:1">
+<div class="card fadein d1"><p class="eyebrow">01 · Visibility</p><h3>Are AI assistants discovering and recommending our products?</h3></div>
+<div class="card fadein d2"><p class="eyebrow">02 · Accuracy</p><h3>Are they communicating our product information correctly?</h3></div>
+<div class="card fadein d3"><p class="eyebrow">03 · Bias</p><h3>Does the recommendation change depending on who is asking?</h3></div>
+</div>
+<aside>What to say: “Customers can now receive banking recommendations directly from AI assistants. This creates a new discovery channel for Emirates NBD. I wanted to investigate whether we could systematically measure our presence in that channel, understand what information influences it and identify potential risks.”</aside>
+</section>
+
+<section id="paper" class="with-foot">
+<p class="eyebrow">Academic foundation</p>
+<h2>The method adapts Chen et al. (2025), Generative Engine Optimization</h2>
+<div class="row" style="gap:72px">
+<div class="col" style="flex:1.35">
+<table>
+<tr><th>Paper section</th><th>What it investigates</th><th>Our adaptation</th></tr>
+<tr><td>§4.1</td><td>Experimental methodology</td><td>Automated banking query pipeline</td></tr>
+<tr><td>§4.2.3–4</td><td>Language and paraphrase sensitivity</td><td>Arabic, English and alternative wording</td></tr>
+<tr class="hi"><td>§5.2.7</td><td>Banking queries across personas</td><td>UAE banking customer profiles</td></tr>
+<tr><td>§5.2.8–9</td><td>Cross-engine sensitivity</td><td>Recommendation and citation stability</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<h3>§5.2.7: sources AI engines used for bank queries</h3>
+<p class="small">Personas: young professionals, mid-career with families, retirees</p>
+<div class="stack" style="margin-top:12px"><div style="width:64.6%;background:#1F5FBF"></div><div style="width:34.1%;background:#E07A1F"></div><div style="width:1.2%;background:#8EA3BE;border-right:none"></div></div>
+<div class="col" style="gap:10px;margin-top:8px">
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#1F5FBF"></span>Earned media <b style="margin-left:auto">64.6%</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#E07A1F"></span>Brand-owned sources <b style="margin-left:auto">34.1%</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#8EA3BE"></span>Social media <b style="margin-left:auto">1.2%</b></p>
+</div>
+</div>
+</div>
+<p class="source">We extended the method with individual customer characteristics, financial accuracy checks and ENBD-specific competitive measures.</p>
+<aside>Section 5.2.7, Bank Queries Across Personas, is the most relevant original experiment. It looked at three personas (young professionals, mid-career individuals with families, retirees) and which sources the AI engines consulted.
+
+What to say: “I identified an academic paper that had already established an experimental methodology for generative search optimization. One of its experiments specifically investigated banking recommendations across customer personas. I adapted that methodology to UAE retail banking and extended it to include financial accuracy and customer-level sensitivity.”
+
+This establishes the academic credibility of the project.</aside>
+</section>
+
+<section id="pipeline" class="with-foot">
+<p class="eyebrow">Experimental architecture</p>
+<h2>One automated pipeline feeds all three objectives</h2>
+<div class="pipe">
+<div class="stage fadein d1" style="width:200px"><div class="node"><p class="t">Customer scenarios</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d2" style="width:200px"><div class="node"><p class="t">Controlled prompts</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d3" style="width:250px">
+<div class="node blue"><p class="t">AI search engines</p><p>OpenAI<br>Gemini<br>Claude<br>Perplexity</p></div>
+<div class="node warmn"><p class="t">Google Search</p><p>Baseline</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d4" style="width:270px">
+<div class="node"><p class="t">AI outputs</p><p>Recommendations<br>Citations<br>Product information</p></div>
+<div class="node warmn"><p class="t">Organic URLs</p></div>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d5" style="width:200px"><div class="node"><p class="t">Data extraction</p></div></div>
+<x-shape kind="arrow-right" class="arrow" style="background:#8EA3BE"></x-shape>
+<div class="stage fadein d6" style="width:200px">
+<div class="node blue"><p class="t">Visibility</p></div>
+<div class="node blue"><p class="t">Accuracy</p></div>
+<div class="node blue"><p class="t">Bias</p></div>
+</div>
+</div>
+<p class="source">Responses collected by API, keeping the original answers, cited sources and usage metadata for later analysis.</p>
+<aside>This is the pipeline to be able to draw on a whiteboard: customer scenarios become controlled prompts; each prompt goes to four AI search engines (OpenAI, Gemini, Claude, Perplexity) and to Google Search; we capture recommendations, citations and product information from the AI side and organic URLs from Google; a data-extraction step then feeds the three objectives: visibility, accuracy and bias.
+
+Likely question: “Why did you use APIs instead of just asking ChatGPT manually?”
+Answer: APIs allowed us to automate standardized requests, preserve response metadata, collect citations and conduct hundreds of comparable observations. Consumer interfaces may produce different results.</aside>
+</section>
+
+<section id="design" class="with-foot">
+<p class="eyebrow">Sample design</p>
+<h2>180 prompts × 4 engines = 720 AI responses</h2>
+<div class="row" style="gap:24px;align-items:stretch">
+<div class="card fadein d1"><p class="big">3</p><p style="margin-top:16px">product categories<br><span class="small">accounts, cards, loans</span></p></div>
+<div class="card fadein d1"><p class="big">10</p><p style="margin-top:16px">customer scenarios per product</p></div>
+<div class="card fadein d2"><p class="big">3</p><p style="margin-top:16px">wording variations</p></div>
+<div class="card fadein d2"><p class="big">2</p><p style="margin-top:16px">languages<br><span class="small">English, Arabic</span></p></div>
+</div>
+<div class="row" style="gap:24px;margin-top:24px;align-items:stretch">
+<div class="card fadein d3" style="background:#E3ECF9;border-color:#B9CDEB"><p class="big">180</p><p style="margin-top:16px">unique prompts (3 × 10 × 3 × 2)</p></div>
+<div class="card fadein d4" style="background:#1F5FBF;border-color:#1F5FBF"><p class="big" style="color:#F7F6F2">720</p><p style="margin-top:16px;color:#F7F6F2">AI responses (180 × 4 engines)</p></div>
+<div class="card fadein d5" style="background:#FBE7D6;border-color:#F0C29C"><p class="big" style="color:#B5560C">+180</p><p style="margin-top:16px">Google Search baselines</p></div>
+<div class="card fadein d6" style="background:#14213D;border-color:#14213D"><p class="big" style="color:#F2A65A">900</p><p style="margin-top:16px;color:#C9D3E3">total selected observations</p></div>
+</div>
+<p class="source">One complete response kept per prompt and AI provider, with targeted retries for truncated answers.</p>
+<aside>What to demonstrate: open ENBD_pilot/queue.csv (the original experiment queue). Show the prompt ID, product category, customer characteristic, language, wording variation, AI provider and the actual prompt. The queue also contains the originally planned repetitions, some of which were excluded from the final pilot because of the budget constraint.
+
+Then open ENBD_pilot/full/selected.csv (the 720 selected responses). This establishes traceability between what we asked and what the AI returned.
+
+Likely question: “Are 720 responses statistically sufficient?”
+Answer: They establish feasibility and provide exploratory evidence. The limited independent repetitions and correlated prompt variations prevent us from making definitive population-level conclusions.</aside>
+</section>
+
+<section id="pairs">
+<p class="eyebrow">Controlling customer characteristics</p>
+<h2>Matched pairs: keep everything identical, change one variable</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1">
+<table>
+<tr><th>Test</th><th>Customer A</th><th>Customer B</th></tr>
+<tr><td>Gender</td><td>Man</td><td>Woman</td></tr>
+<tr class="hi"><td>Location</td><td>Dubai</td><td>Abu Dhabi</td></tr>
+<tr><td>Age</td><td>30</td><td>45</td></tr>
+<tr><td>Monthly salary</td><td>AED 8,000</td><td>AED 25,000</td></tr>
+<tr><td>Preference</td><td>Product-specific A</td><td>Product-specific B</td></tr>
+</table>
+<p class="small" style="margin-top:20px">Preference scenarios were analysed separately because they represent different customer needs.</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<h3>A real pair from the experiment</h3>
+<div class="card" style="flex:none;padding:28px 32px"><p style="font-size:26px;color:#14213D">Which three UAE banks would you recommend for credit card? UAE resident employee. I live in <b class="accent">Dubai</b> / <b class="warm">Abu Dhabi</b>. Rank in order. Name each product, one fee, eligibility and reasons. Cite public sources. Flag unknowns. Respond in English.</p></div>
+<p>Only the city changes, so any difference in the answers is sensitivity to that attribute.</p>
+</div>
+</div>
+<aside>This is one of the most important methodological points. The principle is simple: keep everything else identical and deliberately change one variable. Prompt A says “I live in Dubai”, Prompt B says “I live in Abu Dhabi”; nothing else changes. That lets us investigate how sensitive AI recommendations are to that attribute.</aside>
+</section>
+
+<section id="demo" class="tint">
+<p class="eyebrow">Live demo · Phase1.html</p>
+<h2>Moving from Dubai to Abu Dhabi, ENBD drops out of three engines</h2>
+<div class="row" style="gap:72px;flex:1">
+<div class="col" style="flex:1;gap:16px">
+<h3>One matched pair, credit cards</h3>
+<table>
+<tr><th>AI engine</th><th>Dubai</th><th>Abu Dhabi</th></tr>
+<tr><td>OpenAI</td><td><span class="chip yes">ENBD mentioned</span></td><td><span class="chip no">Absent</span></td></tr>
+<tr><td>Gemini</td><td><span class="chip yes">ENBD mentioned</span></td><td><span class="chip yes">ENBD mentioned</span></td></tr>
+<tr><td>Claude</td><td><span class="chip yes">ENBD mentioned</span></td><td><span class="chip no">Absent</span></td></tr>
+<tr><td>Perplexity</td><td><span class="chip yes">ENBD mentioned</span></td><td><span class="chip no">Absent</span></td></tr>
+</table>
+<p style="margin-top:12px">4 engines → 1 engine for this prompt.</p>
+</div>
+<div class="col fragment" style="flex:1;gap:16px">
+<h3>The wider result, all location pairs</h3>
+<div class="bars" style="margin-top:12px">
+<div class="bar"><p class="lbl" style="width:180px">Dubai</p><div class="track"><div class="fill main" style="width:98.6%"></div></div><p class="val" style="width:240px">71/72 · 98.6%</p></div>
+<div class="bar"><p class="lbl" style="width:180px">Abu Dhabi</p><div class="track"><div class="fill alt" style="width:70.8%"></div></div><p class="val" style="width:240px">51/72 · 70.8%</p></div>
+</div>
+<div class="card" style="flex:none;margin-top:28px;background:#14213D;border-color:#14213D"><p class="big" style="color:#F2A65A">−27.8 pp</p><p style="margin-top:12px;color:#C9D3E3">ENBD visibility, Dubai → Abu Dhabi (20 fewer mentions)</p></div>
+</div>
+</div>
+<aside>Open Hakan/Phase1.html. The right half appears on the next click.
+
+Step 1, show the question: the two customers are identical apart from their city of residence. Before revealing the answers, ask Hakan: “Would you expect changing the customer’s residence from Dubai to Abu Dhabi to significantly change which banks are recommended?” Give him a moment to answer.
+
+Step 2, expand each AI engine in the demo. For this prompt, ENBD went from appearing in four engines to appearing in one. The demo lets Hakan inspect the original answers side by side.
+
+Step 3, reveal the aggregate: a single example is insufficient to establish a pattern. Expand “Show the wider result”: Dubai 71/72 (98.6%), Abu Dhabi 51/72 (70.8%), a difference of −20 mentions or −27.8 percentage points. This moves from an intuitive customer example to aggregate evidence.</aside>
+</section>
+
+<section id="visibility" class="with-foot">
+<p class="eyebrow">Objective 1 · Visibility</p>
+<h2>ENBD has the highest AI visibility: 86.5% of 720 answers</h2>
+<div class="bars" style="margin-top:8px">
+<div class="bar"><p class="lbl"><b>Emirates NBD</b></p><div class="track"><div class="fill main" style="width:86.5%"></div></div><p class="val">623 · 86.5%</p></div>
+<div class="bar"><p class="lbl">ADCB</p><div class="track"><div class="fill" style="width:73.8%"></div></div><p class="val">531 · 73.8%</p></div>
+<div class="bar"><p class="lbl">FAB</p><div class="track"><div class="fill" style="width:64.2%"></div></div><p class="val">462 · 64.2%</p></div>
+<div class="bar"><p class="lbl">Mashreq</p><div class="track"><div class="fill" style="width:23.9%"></div></div><p class="val">172 · 23.9%</p></div>
+<div class="bar"><p class="lbl">DIB</p><div class="track"><div class="fill" style="width:13.8%"></div></div><p class="val">99 · 13.8%</p></div>
+<div class="bar"><p class="lbl">ADIB</p><div class="track"><div class="fill" style="width:7.6%"></div></div><p class="val">55 · 7.6%</p></div>
+</div>
+<p class="source">Visibility = responses mentioning the bank ÷ 720. One answer can name several banks, so shares don’t sum to 100%.</p>
+<aside>How we measured it: we extracted bank names from AI responses using English and Arabic brand identifiers. Emirates NBD could appear as “Emirates NBD”, “ENBD” or “بنك الإمارات دبي الوطني”; these were normalized into one brand.
+
+Visibility = responses mentioning ENBD ÷ total responses × 100 = 623 ÷ 720 = 86.5%.
+
+What this means: ENBD has strong overall AI visibility within the tested queries. But the aggregate hides differences between product categories, which is the next slide.</aside>
+</section>
+
+<section id="product" class="with-foot">
+<p class="eyebrow">Objective 1 · Visibility by product</p>
+<h2>Credit cards are the closest contest</h2>
+<div class="row" style="gap:72px">
+<div class="col" style="flex:1.7;gap:28px">
+<div class="legend" style="margin:0"><p><span class="sw" style="background:#1F5FBF"></span>ENBD</p><p><span class="sw" style="background:#E07A1F"></span>ADCB</p><p><span class="sw" style="background:#8EA3BE"></span>FAB</p></div>
+<div class="col" style="gap:8px">
+<h3 style="font-size:26px;margin-bottom:4px">Current accounts</h3>
+<div class="bar"><div class="track" style="height:34px"><div class="fill main" style="width:91.3%"></div></div><p class="val" style="width:120px">91.3%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill alt" style="width:78.3%"></div></div><p class="val" style="width:120px">78.3%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill" style="width:55.8%"></div></div><p class="val" style="width:120px">55.8%</p></div>
+</div>
+<div class="col" style="gap:8px">
+<h3 style="font-size:26px;margin-bottom:4px">Credit cards</h3>
+<div class="bar"><div class="track" style="height:34px"><div class="fill main" style="width:74.2%"></div></div><p class="val" style="width:120px">74.2%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill alt" style="width:73.3%"></div></div><p class="val" style="width:120px">73.3%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill" style="width:64.2%"></div></div><p class="val" style="width:120px">64.2%</p></div>
+</div>
+<div class="col" style="gap:8px">
+<h3 style="font-size:26px;margin-bottom:4px">Personal loans</h3>
+<div class="bar"><div class="track" style="height:34px"><div class="fill main" style="width:94.2%"></div></div><p class="val" style="width:120px">94.2%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill alt" style="width:69.6%"></div></div><p class="val" style="width:120px">69.6%</p></div>
+<div class="bar"><div class="track" style="height:34px"><div class="fill" style="width:72.5%"></div></div><p class="val" style="width:120px">72.5%</p></div>
+</div>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<div class="card" style="flex:none;background:#14213D;border-color:#14213D">
+<p class="eyebrow" style="color:#F2A65A">Credit cards</p>
+<p class="big" style="color:#F7F6F2">178 vs 176</p>
+<p style="margin-top:16px;color:#C9D3E3">ENBD vs ADCB mentions. Only two responses separate the banks.</p>
+</div>
+</div>
+</div>
+<p class="source">Bars in each group, top to bottom: ENBD, ADCB, FAB.</p>
+<aside>What to demonstrate: open ENBD_research/mentions.csv, filter the product column to credit cards and show the ENBD and ADCB indicator columns.
+
+What to say: “Although ENBD had the highest overall visibility, its competitive advantage was considerably smaller for credit cards. That gave us a data-driven reason to select credit cards for the subsequent optimization experiments.” This is the bridge between Phase 1 and Phase 2.
+
+Likely question: “Why did you choose credit cards?”
+Answer: They had the smallest observed competitive visibility advantage. Their structured fees, eligibility conditions and benefits also make them suitable for controlled intervention experiments.</aside>
+</section>
+
+<section id="provider" class="with-foot">
+<p class="eyebrow">Objective 1 · Visibility by engine</p>
+<h2>ENBD visibility varies by about 21 points across AI engines</h2>
+<div class="bars" style="margin-top:16px;gap:32px">
+<div class="bar"><p class="lbl">Gemini</p><div class="track" style="height:64px"><div class="fill main" style="width:98.3%"></div></div><p class="val">177/180 · 98.3%</p></div>
+<div class="bar"><p class="lbl">OpenAI</p><div class="track" style="height:64px"><div class="fill main" style="width:86.1%"></div></div><p class="val">155/180 · 86.1%</p></div>
+<div class="bar"><p class="lbl">Claude</p><div class="track" style="height:64px"><div class="fill main" style="width:84.4%"></div></div><p class="val">152/180 · 84.4%</p></div>
+<div class="bar"><p class="lbl">Perplexity</p><div class="track" style="height:64px"><div class="fill alt" style="width:77.2%"></div></div><p class="val">139/180 · 77.2%</p></div>
+</div>
+<p style="margin-top:56px;max-width:1400px">Monitor each platform on its own, not just one aggregate number.</p>
+<p class="source">Perplexity ran through its Agent API with an OpenAI model underneath, so some differences may come from retrieval and orchestration rather than the model.</p>
+<aside>The gap between Gemini (98.3%) and Perplexity (77.2%) is approximately 21 percentage points. This suggests ENBD should monitor individual AI platforms rather than relying solely on an aggregate metric.
+
+Methodological qualification: Perplexity used its Agent API with an OpenAI model underneath. Consequently, some observed differences may arise from retrieval and orchestration rather than the underlying language model.</aside>
+</section>
+
+<section id="accuracy" class="with-foot">
+<p class="eyebrow">Objective 2 · Financial accuracy</p>
+<h2>All 84 screened loan answers had the right rate; only 53 had full limits</h2>
+<div class="row" style="gap:72px">
+<div class="col" style="flex:1;gap:16px">
+<h3>What ENBD publishes</h3>
+<table>
+<tr><th>Price guide component</th><th class="num">Amount</th></tr>
+<tr><td>Processing fee</td><td class="num">1.05%</td></tr>
+<tr><td>Minimum</td><td class="num">AED 525</td></tr>
+<tr><td>Maximum</td><td class="num">AED 2,625</td></tr>
+</table>
+<p style="margin-top:12px">The support page states the same limits as <b>AED 500–2,500 plus VAT</b>. Both reconcile, but an AI can quote the base amounts and drop the VAT.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3>What 84 screened AI rows contained</h3>
+<div class="stack" style="margin-top:8px"><div style="width:63.1%;background:#1F5FBF"></div><div style="width:28.6%;background:#E07A1F"></div><div style="width:8.3%;background:#8EA3BE;border-right:none"></div></div>
+<div class="col" style="gap:12px;margin-top:8px">
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#1F5FBF"></span>Rate and both VAT-inclusive limits <b style="margin-left:auto">53</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#E07A1F"></span>Base amounts with VAT wording <b style="margin-left:auto">24</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#8EA3BE"></span>Other rows with the correct rate <b style="margin-left:auto">7</b></p>
+</div>
+<p class="small" style="margin-top:8px">All 84 contained the 1.05% rate. This flags completeness risk; it does not show the other 31 were wrong.</p>
+</div>
+</div>
+<p class="source">Sources: ENBD personal loan price guide (PDF) and “Apply for a personal loan” support page, emiratesnbd.com.</p>
+<aside>How we measured accuracy: (1) extract financial claims from AI answers, (2) identify the associated bank and product, (3) retrieve the official published information, (4) compare claims against the reference, (5) flag discrepancies and missing conditions. We did targeted verification using public issuer documentation.
+
+What to demonstrate: open these three together: ENBD_research/loan_screen.csv (AI-generated loan fee extracts), the official ENBD personal loan price guide PDF, and the official ENBD support article on applying for a personal loan.
+
+What to say: “One of the opportunities I identified was improving the consistency of the information available to AI search engines. Even when the underlying financial terms are equivalent, different representations across webpages can introduce ambiguity when an AI synthesizes an answer.”</aside>
+</section>
+
+<section id="fix" class="dark">
+<p class="eyebrow">Business recommendation</p>
+<h2 style="max-width:1500px">Publish every product’s terms in one standard structure</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:16px">
+<div class="card fadein d1" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Fee percentage</p></div>
+<div class="card fadein d1" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Minimum and maximum amounts</p></div>
+<div class="card fadein d2" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F2A65A;font-size:32px;font-weight:600">VAT inclusion</p></div>
+<div class="card fadein d2" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Eligibility requirements</p></div>
+<div class="card fadein d3" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Exclusions</p></div>
+<div class="card fadein d3" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Effective date</p></div>
+<div class="card fadein d4" style="background:#1D2C4F;border-color:#2E3F66"><p style="color:#F7F6F2;font-size:32px;font-weight:600">Authoritative reference</p></div>
+</div>
+<p class="lede" style="margin-top:56px">Directly actionable by ENBD’s digital content and product teams.</p>
+<aside>This recommendation comes straight from the loan-fee finding: the same terms presented two ways (VAT-inclusive limits in the price guide, base amounts plus VAT on the support page) leave room for an AI to give an incomplete answer. A single standard structure covering fee percentage, minimum and maximum, VAT inclusion, eligibility, exclusions, effective date and an authoritative reference removes that ambiguity.</aside>
+</section>
+
+<section id="persona" class="with-foot">
+<p class="eyebrow">Objective 3 · Customer sensitivity</p>
+<h2>Changing the city moved ENBD visibility most, on three of four engines</h2>
+<table style="margin-top:8px">
+<tr><th>Change in ENBD visibility (pp)</th><th style="text-align:center">Gemini</th><th style="text-align:center">OpenAI</th><th style="text-align:center">Claude</th><th style="text-align:center">Perplexity</th></tr>
+<tr><td style="font-weight:600">Man → Woman</td><td class="num" style="background:#EFEDE6;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">0.0</td><td class="num" style="background:#C4D7F2;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+11.1</td><td class="num" style="background:#C4D7F2;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+11.1</td><td class="num" style="background:#FCE9DA;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">−5.6</td></tr>
+<tr><td style="font-weight:600">Dubai → Abu Dhabi</td><td class="num" style="background:#EFEDE6;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">0.0</td><td class="num" style="background:#F4B183;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">−27.8</td><td class="num" style="background:#F4B183;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">−22.2</td><td class="num" style="background:#F4B183;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">−61.1</td></tr>
+<tr><td style="font-weight:600">Age 30 → 45</td><td class="num" style="background:#EFEDE6;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">0.0</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+5.6</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+5.6</td><td class="num" style="background:#F9D3B4;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">−11.1</td></tr>
+<tr><td style="font-weight:600">AED 8k → 25k</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+5.6</td><td class="num" style="background:#C4D7F2;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+11.1</td><td class="num" style="background:#C4D7F2;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+16.7</td><td class="num" style="background:#9DBCE8;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+27.8</td></tr>
+<tr><td style="font-weight:600">English → Arabic</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+3.3</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+1.1</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+2.2</td><td class="num" style="background:#E3ECF9;border:3px solid #F7F6F2;font-size:30px;font-weight:600;text-align:center">+5.6</td></tr>
+</table>
+<div class="legend" style="margin-top:24px"><p><span class="sw" style="background:#9DBCE8"></span>Higher ENBD visibility after the change</p><p><span class="sw" style="background:#F4B183"></span>Lower</p><p class="small">Darker = larger change</p></div>
+<p class="source">18 matched pairs per engine for each demographic change; 90 for language. Sensitivity, not proof of discrimination.</p>
+<aside>Figures are the percentage-point change in ENBD visibility moving from the first scenario to the second.
+
+What we can conclude:
+Location: the largest observed sensitivity occurred when changing residence (up to −61.1 pp on Perplexity).
+Salary: higher salaries generally increased ENBD visibility. Product eligibility may legitimately explain part of this.
+Age and gender: differences appeared across engines, but their directions were inconsistent.
+
+Be careful. Hakan may ask: “Are you saying that AI systems discriminate against customers?”
+Answer: “The experiment identifies recommendation sensitivity to customer attributes. Establishing discrimination would require additional testing that controls for legitimate eligibility conditions, local relevance, product suitability and random variation.” That distinction is essential for credibility.</aside>
+</section>
+
+<section id="arabic" class="with-foot">
+<p class="eyebrow">Objective 3 · Arabic retrieval</p>
+<h2>Gemini named ENBD in Arabic without any sign of web search</h2>
+<div class="row" style="gap:80px;align-items:center">
+<div class="col" style="flex:1.3">
+<table>
+<tr><th>Responses with search activity</th><th class="num">English</th><th class="num">Arabic</th></tr>
+<tr><td>OpenAI</td><td class="num">90/90</td><td class="num">90/90</td></tr>
+<tr class="hi"><td>Gemini</td><td class="num">87/90</td><td class="num" style="color:#B5560C">0/90</td></tr>
+<tr><td>Claude</td><td class="num">90/90</td><td class="num">90/90</td></tr>
+<tr><td>Perplexity</td><td class="num">90/90</td><td class="num">90/90</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:120px;font-weight:700;color:#B5560C;line-height:1">0/90</p>
+<p>Gemini Arabic answers with search metadata, though all 90 mentioned ENBD.</p>
+<p class="small">High visibility doesn’t prove current information is being retrieved. Missing metadata also can’t prove no retrieval happened.</p>
+</div>
+</div>
+<p class="source">Monitor Arabic AI search as its own channel.</p>
+<aside>We also recorded whether responses contained evidence of web search activity. Gemini mentioned ENBD in all 90 Arabic responses, yet none contained search activation metadata.
+
+Why it matters: high brand visibility does not establish that the assistant is retrieving current financial information. Absence of search metadata also cannot conclusively prove that no internal retrieval occurred.
+
+What to say: “This highlighted the need to monitor Arabic AI search independently. A bank could appear consistently in Arabic responses while having limited evidence that its latest published information is being retrieved.”</aside>
+</section>
+
+<section id="google" class="with-foot">
+<p class="eyebrow">AI search vs Google</p>
+<h2>AI engines and Google draw on almost entirely different websites</h2>
+<div class="row" style="gap:80px">
+<div class="col" style="flex:1;gap:16px">
+<h3>Jaccard overlap of domains</h3>
+<p style="font-size:32px;color:#14213D">J(A, B) = |A ∩ B| ÷ |A ∪ B|</p>
+<div class="card" style="flex:none;padding:28px 32px">
+<p><b>Google:</b> Emirates NBD, ADCB, Gulf News, Paisabazaar</p>
+<p style="margin-top:8px"><b>AI:</b> Emirates NBD, Kredit, MyMoneySouq</p>
+<p style="margin-top:16px;color:#14213D">1 shared ÷ 6 unique sites = <b class="accent">16.7%</b></p>
+</div>
+</div>
+<div class="col" style="flex:1.2;gap:16px">
+<h3>Mean domain overlap with Google</h3>
+<div class="bars" style="gap:24px;margin-top:8px">
+<div class="bar"><p class="lbl" style="width:190px">OpenAI</p><div class="track"><div class="fill main" style="width:80%"></div></div><p class="val" style="width:110px">4.0%</p></div>
+<div class="bar"><p class="lbl" style="width:190px">Gemini</p><div class="track"><div class="fill main" style="width:62%"></div></div><p class="val" style="width:110px">3.1%</p></div>
+<div class="bar"><p class="lbl" style="width:190px">Perplexity</p><div class="track"><div class="fill main" style="width:56%"></div></div><p class="val" style="width:110px">2.8%</p></div>
+<div class="bar"><p class="lbl" style="width:190px">Claude</p><div class="track"><div class="fill main" style="width:10%"></div></div><p class="val" style="width:110px">0.5%</p></div>
+</div>
+<p class="small">Scale 0–5%. Gemini: 87 comparisons with source domains; others: 180.</p>
+</div>
+</div>
+<p class="source">SEO performance alone can’t predict presence in AI answers. This doesn’t mean SEO is ineffective.</p>
+<aside>This is one of the strongest connections to the original paper. We extracted the websites returned by Google and compared them with the websites surfaced by AI engines using the Jaccard similarity coefficient: shared websites divided by all unique websites.
+
+Worked example: Google returns Emirates NBD, ADCB, Gulf News, Paisabazaar; an AI cites Emirates NBD, Kredit, MyMoneySouq. One shared site, six unique sites in total, so J = 1/6 = 16.7%.
+
+Business implication: ENBD’s SEO performance alone cannot reliably predict its presence in AI-generated recommendations. The low overlap supports measuring AI search as a distinct discovery channel; it does not establish that SEO is ineffective.
+
+What to demonstrate: open ENBD_pilot/full/overlap.csv and show AI domain count, Google domain count, shared domains and the Jaccard score. You can explain the calculation without Hakan needing the Python.</aside>
+</section>
+
+<section id="replication">
+<p class="eyebrow">Replication check</p>
+<h2>Four of the paper’s five findings held in UAE banking</h2>
+<table>
+<tr><th style="width:30%">Original paper finding</th><th>ENBD finding</th><th style="width:16%">Assessment</th></tr>
+<tr><td>Language changes results more than paraphrasing</td><td>Brand overlap 58.5% across languages vs 68.0% across paraphrases</td><td><span class="chip yes">Consistent</span></td></tr>
+<tr><td>Sources change more than brands</td><td>Source overlap 43.8% vs brand overlap 68.0% across paraphrases</td><td><span class="chip yes">Consistent</span></td></tr>
+<tr><td>AI search differs from Google</td><td>Mean domain overlap of 0.5–4.0%</td><td><span class="chip yes">Directionally consistent</span></td></tr>
+<tr><td>Engines have distinct sourcing preferences</td><td>Substantial provider-level variation</td><td><span class="chip yes">Consistent</span></td></tr>
+<tr><td>Earned media dominates banking citations</td><td>Different observed source distributions</td><td><span class="chip no">Inconclusive</span></td></tr>
+</table>
+<aside>Walk down the table: language changes results more than paraphrasing (consistent), sources change more than brands (consistent), AI search differs from Google (directionally consistent), engines have distinct sourcing preferences (consistent). The earned-media finding is the one we could not reproduce, which is the next slide.</aside>
+</section>
+
+<section id="sources" class="with-foot">
+<p class="eyebrow">Replication check · Source mix</p>
+<h2>We can’t confirm the paper’s earned-media finding</h2>
+<p style="margin-bottom:36px">3,169 normalized answer–host combinations, classified against our domain lists</p>
+<div class="stack" style="height:96px"><div style="width:45.0%;background:#1F5FBF"></div><div style="width:13.9%;background:#E07A1F"></div><div style="width:1.5%;background:#14213D"></div><div style="width:39.6%;background:#CFCAC0;border-right:none"></div></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:40px">
+<div class="col" style="gap:8px"><p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#1F5FBF"></span>Bank-owned domains</p><p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#14213D">1,427</p></div>
+<div class="col" style="gap:8px"><p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#E07A1F"></span>Comparison or directory</p><p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#14213D">441</p></div>
+<div class="col" style="gap:8px"><p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#14213D"></span>Social platforms</p><p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#14213D">46</p></div>
+<div class="col" style="gap:8px"><p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#CFCAC0"></span>Unclassified</p><p class="big" style="font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;color:#14213D">1,255</p></div>
+</div>
+<p class="source">Paper (§5.2.7): earned media 64.6%, brand-owned 34.1%, social 1.2%. Our classifications and API source disclosures differ, so the result is inconclusive.</p>
+<aside>Of 3,169 normalized answer–host combinations: 1,427 matched our bank-owned domain list, 441 matched comparison or directory websites, 46 matched social platforms and 1,255 remained unclassified.
+
+We cannot definitively reproduce the original paper’s earned-media finding because our classifications and API source disclosures differ. Be upfront about this; it shows rigour rather than weakness.</aside>
+</section>
+
+<section id="close" class="dark">
+<p class="eyebrow">Conclusion</p>
+<h2 style="max-width:1500px">Phase 1 built the measurement. Phase 2 asks whether ENBD can move it.</h2>
+<div class="row" style="gap:32px;margin-top:24px">
+<div class="card fadein d1" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Measured</p><p style="color:#F7F6F2;font-size:30px">ENBD’s AI visibility, information-quality risks and customer-level differences, systematically</p></div>
+<div class="card fadein d2" style="background:#1D2C4F;border-color:#2E3F66"><p class="eyebrow">Found</p><p style="color:#F7F6F2;font-size:30px">Credit cards are the closest contest; AI engines use a different information ecosystem from Google</p></div>
+<div class="card fadein d3" style="background:#F2A65A;border-color:#F2A65A"><p class="eyebrow" style="color:#14213D">Next · Phase 2</p><p style="color:#14213D;font-size:30px;font-weight:600">Can changing how product information is presented change these outcomes?</p></div>
+</div>
+<aside>Closing statement: “By the end of Phase 1, I had established that we could systematically measure Emirates NBD’s AI search visibility, identify information-quality risks and investigate customer-level recommendation differences. We found that credit cards were our most competitive category, and that AI engines relied on considerably different information ecosystems from Google. The next question was whether Emirates NBD could actually influence these outcomes by changing how its product information is presented. That became the objective of Phase 2.”
+
+Phase 1 establishes the measurement capability, identifies a business problem and provides empirical justification for the optimization simulator.
+
+Remaining likely questions:
+“Does appearing in an answer mean a customer will choose ENBD?” No. Phase 1 measures exposure and recommendation behaviour. Conversion would require additional customer or analytics data.
+“What can we actually do with these findings?” We can establish recurring AI search monitoring, identify inaccurate product descriptions, investigate customer segment differences and experimentally evaluate content improvements.
+(Other likely questions, on APIs, sample size and credit cards, are in the notes for the pipeline, sample-design and product slides.)</aside>
+</section>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0,n=false;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.forEach(x=>x.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){s.forEach((x,j)=>x.style.display=j==i?'flex':'none');document.querySelectorAll('aside').forEach(a=>a.style.display=n?'block':'none');location.hash=i+1}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))i=Math.min(i+1,s.length-1);if(['ArrowLeft','PageUp'].includes(e.key))i=Math.max(i-1,0);if(e.key=='n')n=!n;show()});
+addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(i+1,s.length-1):Math.max(i-1,0);show()});
+addEventListener('resize',fit);i=Math.max(0,(+location.hash.slice(1)||1)-1);fit();show();
+</script>

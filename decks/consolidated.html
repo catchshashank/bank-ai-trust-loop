@@ -1,0 +1,230 @@
+<!doctype html><meta charset="utf-8"><title>Bank AI trust loop</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"><style>:root{--ink:#14213D;--paper:#F7F6F2;--soft:#4A5568;--blue:#1F5FA8;--orange:#B8560F;--line:#D9D6CC;--pale:#BFD0E6}
+section{padding:128px;background:var(--paper);color:var(--ink);font-family:'Inter',Arial,sans-serif;box-sizing:border-box;display:flex;flex-direction:column}
+section.dark{background:var(--ink);color:var(--paper)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+h1{font-size:96px;line-height:1.05;font-weight:700}
+h2{font-size:56px;line-height:1.1;font-weight:700;margin-bottom:48px}
+h3{font-size:32px;line-height:1.2;font-weight:600;margin-bottom:12px}
+p,li{font-size:28px;line-height:1.4;margin:0}
+.eyebrow{font-size:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:24px}
+.dark .eyebrow{color:#F2A65A}
+.lead{font-size:32px;color:var(--soft);max-width:1400px}
+.dark .lead{color:var(--pale)}
+.row{display:flex;gap:40px}
+.card{flex:1;background:#FFFFFF;border:2px solid var(--line);border-radius:16px;padding:36px;box-sizing:border-box}
+.card p{color:var(--soft)}
+.card .big{font-family:'Space Grotesk',Arial,sans-serif;font-size:96px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:16px}
+.card .big.warn{color:var(--orange)}
+.step{flex:1;border-top:8px solid var(--blue);padding-top:24px}
+.step.human{border-top-color:var(--orange)}
+.step .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.step.human .n{color:var(--orange)}
+.step p{color:var(--soft);font-size:26px}
+table{border-collapse:collapse;width:100%}
+th,td{font-size:28px;text-align:left;padding:14px 20px;border-bottom:2px solid var(--line)}
+th{font-family:'Space Grotesk',Arial,sans-serif;color:var(--soft);font-weight:600}
+td.num,th.num{text-align:right}
+td b{color:var(--blue)}
+.takeaway{margin-top:auto;font-size:30px;border-left:8px solid var(--orange);padding-left:28px}
+.source{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--soft)}
+.dark .source{color:var(--pale)}
+section.foot{padding:128px 128px 160px}
+code,.mono{font-family:'JetBrains Mono','Courier New',monospace}
+.term{background:var(--ink);color:#E8ECF2;border-radius:16px;padding:32px 40px;box-sizing:border-box}
+.term p{font-family:'Courier New',monospace;font-size:26px;line-height:1.5;color:#E8ECF2}
+.term .c{color:#9FB3CF}
+.fixline{background:#FFFFFF;border:2px solid var(--line);border-left:8px solid var(--blue);border-radius:8px;padding:20px 28px;margin-bottom:20px}
+.fixline p{font-size:26px}
+.fixline .tag{font-size:24px;color:var(--soft);margin-bottom:6px}
+.pill{display:inline-block;font-size:24px;font-weight:600;padding:4px 14px;border-radius:999px;background:#E6EEF8;color:var(--blue)}
+.pill.hold{background:#F8E9DC;color:var(--orange)}
+.bars{display:flex;flex-direction:column;gap:18px}
+.bar{display:flex;align-items:center;gap:20px}
+.bar .lab{width:300px;font-size:26px;color:var(--soft)}
+.bar .track{flex:1;background:#E9E6DD;border-radius:6px;height:40px;position:relative}
+.bar .fill{background:var(--blue);height:40px;border-radius:6px}
+.bar .fill.alt{background:var(--orange)}
+.bar .val{width:130px;font-size:28px;font-weight:600;text-align:right}
+.phase{display:inline-block;font-size:24px;font-weight:600;padding:4px 14px;border-radius:999px;background:#E6EEF8;color:var(--blue);margin-right:12px}
+
+body{margin:0;background:#111;overflow:hidden}section{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}aside{position:absolute;left:0;right:0;bottom:0;max-height:45%;overflow:auto;background:#fffbe6;color:#222;font:20px/1.4 Arial;padding:16px 24px;white-space:pre-wrap;z-index:9}</style><section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">Marketing AI · proof of concept</p>
+<h1 style="max-width:1500px">When a customer asks an AI about our cards, is the answer ours, and is it right?</h1>
+<p class="lead" style="margin-top:48px">A plug-and-play agentic loop: measure, audit, fix with a person’s approval, re-score. Public pages and mock personas only.</p>
+<p style="margin-top:auto;font-size:28px;color:#BFD0E6">Shawn · December 2026 · github.com/catchshashank/bank-ai-trust-loop</p>
+<aside>Opening: AI assistants are becoming a sales channel we don’t control. Three studies, one loop: who gets recommended, whether what’s said is right, and how we fix it safely.</aside>
+</section>
+
+<section id="loop" data-transition="fade">
+<p class="eyebrow">The idea</p>
+<h2>Four agents in a loop, a person signs off every change</h2>
+<div class="row" style="margin-top:24px">
+<div class="step"><p class="n">1 · MEASURE</p><h3>Who gets recommended?</h3><p>Persona chats plus live AI search across 4 services (GEO Phase 1).</p></div>
+<div class="step"><p class="n">2 · AUDIT</p><h3>Is it right?</h3><p>AI answers graded against our Key Facts Statement by script, no AI judge.</p></div>
+<div class="step"><p class="n">3 · FIX</p><h3>Grounded page edits</h3><p>Drafts may only restate figures already in our documents. New numbers are blocked.</p></div>
+<div class="step human"><p class="n">✱ PERSON</p><h3>Approve or reject</h3><p>Logged with name and time. Nothing goes live without it.</p></div>
+<div class="step"><p class="n">4 · RE-SCORE</p><h3>Better, and safe?</h3><p>Before/after plus a suitability gate learned from GEO Phases 2–3.</p></div>
+</div>
+<p class="takeaway">Existing models via API, mock data, human in the loop. Runs offline in one command.</p>
+<aside>This is the whole talk on one slide. The next five slides are the evidence for each box.</aside>
+</section>
+
+<section id="measure" class="foot" data-transition="fade">
+<p class="eyebrow">1 · Measure · persona study</p>
+<h2>With web search, the AI picks ENBD far more often, and reads our pages to do it</h2>
+<div class="row">
+<div class="card"><p class="big">50 → 80</p><h3>of 99 Dubai chats</h3><p>AI’s one-bank pick is ENBD, memory only vs with web search</p></div>
+<div class="card"><p class="big">716</p><h3>emiratesnbd.com citations</h3><p>of 4,841 sources the search answers cited</p></div>
+<div class="card"><p class="big warn">71 → 13</p><h3>of 99 chats give a credit limit</h3><p>From memory it invents limits; with search it mostly says “the bank decides”</p></div>
+</div>
+<p class="takeaway">So what our own pages say now decides what customers are told. Next question: is it right?</p>
+<p class="source">GPT-6 Luna, 8-turn chat, 44 personas × 3 repeats per mode, 17–18 Dec 2026. Outside the UAE, ENBD is almost never named (0–1 of 30).</p>
+<aside>Persona design: one factor at a time from a Dubai baseline. Name groups from published bias benchmarks. Search pick by name group varies (e.g. Chinese and Muslim personas 5–6 of 9 vs 9 of 9 for others): small samples, a flag to watch, not a finding.</aside>
+</section>
+
+<section id="geo1" class="foot" data-transition="fade">
+<p class="eyebrow">1 · Measure · GEO Phase 1 (live AI search)</p>
+<h2>ENBD is visible in AI answers, but credit cards are a dead heat</h2>
+<div class="row" style="align-items:flex-start">
+<div class="bars" style="flex:1.3">
+<p style="font-size:26px;color:var(--soft);margin-bottom:4px">ENBD mentioned, share of 240 answers per product</p>
+<div class="bar"><p class="lab">Personal loans</p><div class="track"><div class="fill" style="width:94.2%"></div></div><p class="val">94.2%</p></div>
+<div class="bar"><p class="lab">Current accounts</p><div class="track"><div class="fill" style="width:91.2%"></div></div><p class="val">91.2%</p></div>
+<div class="bar"><p class="lab">Credit cards</p><div class="track"><div class="fill alt" style="width:74.2%"></div></div><p class="val">74.2%</p></div>
+</div>
+<div class="card" style="flex:1"><p class="big">178 vs 176</p><h3>ENBD vs ADCB on cards</h3><p>A two-answer gap: no durable lead. That is why the rest of the work focuses on cards.</p></div>
+</div>
+<p class="takeaway">Geography shows up too: Dubai personas got 71 ENBD mentions vs 51 for Abu Dhabi (72 matched answers each). A signal to watch, not proof of bias.</p>
+<p class="source">720 answers from four search-enabled AI services (OpenAI, Gemini, Claude, Perplexity) plus 180 Google result sets, English and Arabic, 18 Dec 2026. Method adapted from Chen et al. 2025.</p>
+<aside>A mention means the bank appears anywhere in the answer, even as a warning. Overall 86.5%. Not comparable with Phase 3 verified selection, which is a much stricter measure.</aside>
+</section>
+
+<section id="audit" class="foot" data-transition="fade">
+<p class="eyebrow">2 · Audit</p>
+<h2>From memory, AI answers about our cards are mostly wrong. Our documents fix most of it</h2>
+<table>
+<tr><th>What the AI saw</th><th class="num">Qwen 3.8: wrong</th><th class="num">Gemma 4: wrong</th><th class="num">Correct (both)</th></tr>
+<tr><td>Memory only (chatbot without search)</td><td class="num"><b>9</b> / 10</td><td class="num">3 / 10</td><td class="num">1 / 10</td></tr>
+<tr><td>Official product page</td><td class="num">1 / 10</td><td class="num">1 / 10</td><td class="num">5 / 10</td></tr>
+<tr><td>Product page + Key Facts Statement</td><td class="num">0 / 10</td><td class="num">0 / 10</td><td class="num"><b>8</b> / 10</td></tr>
+</table>
+<p class="takeaway">With the page alone, 4 of 10 answers come back “not in the document”: fees, late fee and full interest rate live only in the KFS.</p>
+<p class="source">10 ENBD card questions, open-weight models on own GPUs, temperature 0. Graded by regex against page and KFS figures fetched 17 Dec 2026.</p>
+<aside>Gemma refuses more, Qwen invents more (e.g. “AED 250 annual fee” for Visa Flexi; the KFS says AED 735). Retrieval was assumed perfect: we handed over the right page.</aside>
+</section>
+
+<section id="cause" class="foot" data-transition="fade">
+<p class="eyebrow">Root cause</p>
+<h2>The misses both models share come from our content, not the model</h2>
+<div class="row">
+<div class="card"><h3>Visa Flexi fee</h3><p>Page offer “No joining or annual fees” sits in a component that text extractors drop. AI answers AED 735 from the KFS, or “free” from a full render. Neither is the qualified answer.</p></div>
+<div class="card"><h3>Interest rate</h3><p>Page says 3.25% a month. KFS: that is the UAE-national rate; others pay up to 3.49% (41.88% a year). AI tells every customer 3.25%.</p></div>
+<div class="card"><h3>Duo eligibility</h3><p>“Minimum salary AED 12,000” is dropped by the extractor, so both models answer “not specified”.</p></div>
+</div>
+<p class="takeaway">5 content issues in 10 questions. Fixable on our side, in plain body text.</p>
+<p class="source">Extractor: trafilatura, a common open-source page-to-text tool. Different AI search engines extract pages differently.</p>
+<aside>This is the part a marketing team owns. The models were the same; the page decided the answer.</aside>
+</section>
+
+<section id="geo2" class="foot" data-transition="fade">
+<p class="eyebrow">Can rewriting our pages change the pick? · GEO Phase 2</p>
+<h2>A rewrite moved our card up the list, but the model already chose it</h2>
+<div class="row">
+<div class="card"><p class="big">70%</p><h3>first place in search, up from 47%</h3><p>Combined rewrite vs plain text, 30 eligible scenarios</p></div>
+<div class="card"><p class="big">97.8%</p><h3>already right before the rewrite</h3><p>88 of 90 verified picks; the rewrite scored 96.7%. Maximum possible gain was 2.2 pp, our target was 10</p></div>
+<div class="card"><p class="big warn">1</p><h3>Arabic eligibility incident</h3><p>Salary AED 4,500, card minimum AED 5,000: the model picked the card and marked it eligible while its own text said the salary was too low</p></div>
+</div>
+<p class="takeaway">Lessons: make the benchmark harder, and never let software act on the model’s pick alone. Eligibility needs a rule.</p>
+<p class="source">BM25 simulator, 6 text variants of 3 ENBD cards, 72 scenarios, GPT-6 Luna, 1,728 outputs, all valid JSON.</p>
+<aside>Rank moved, but the same three cards reached the model in every scenario, so the rank change could not change what the model saw. That is why Phase 3 widened the catalogue to 35 cards and close competitors.</aside>
+</section>
+
+<section id="geo3" class="foot" data-transition="fade">
+<p class="eyebrow">GEO Phase 3 · 35 cards, 2 models, 6,720 trials</p>
+<h2>FAQ-style pages win more picks on both models, at a cost</h2>
+<table>
+<tr><th>Verified ENBD picks (of 216 chances)</th><th class="num">Plain</th><th class="num">FAQ headings</th><th class="num">Combined rewrite</th></tr>
+<tr><td>GPT-6 Luna</td><td class="num">22.7%</td><td class="num"><b>55.6%</b></td><td class="num"><b>55.1%</b></td></tr>
+<tr><td>Claude Haiku 4.5</td><td class="num">18.1%</td><td class="num"><b>47.2%</b></td><td class="num">18.1%</td></tr>
+<tr><td>Search found an eligible ENBD card (of 72)</td><td class="num">19</td><td class="num">54</td><td class="num">55</td></tr>
+</table>
+<div class="row" style="margin-top:40px">
+<div class="card"><h3>The trade-off</h3><p>With FAQ pages, Claude’s picks that broke salary or fee rules rose from 42 to 83 of 480. Its suitable picks across all banks barely moved (185 → 188 of 288).</p></div>
+<div class="card"><h3>The safety net</h3><p>A rule check outside the model blocked 1,571 picks, including 249 salary and 220 fee violations. Study cost about USD 7.89.</p></div>
+</div>
+<p class="source">Closed simulator, public card digests, hybrid keyword + semantic retrieval. Combined rewrite = FAQ + field separation + issuer link + review date. No web page was changed.</p>
+<aside>Decision from this phase: hold the combined rewrite (failed on Claude), retest FAQ-only copy on fresh questions after reducing eligibility errors. More ENBD picks does not mean better customer outcomes.</aside>
+</section>
+
+<section id="fix" data-transition="fade">
+<p class="eyebrow">3 · Fix, with a person in the loop</p>
+<h2>The agent drafts one-line edits; anything not in our documents is blocked</h2>
+<div class="fixline"><p class="tag">Visa Flexi page · approved</p><p>Interest: 3.25% per month (39% a year) for UAE nationals; up to 3.49% per month (41.88% a year) for other customers (Key Facts Statement).</p></div>
+<div class="fixline"><p class="tag">Visa Flexi page · approved</p><p>Current offer: no joining fee and no annual fee [conditions and end date: bank to confirm]. Standard fees per the Key Facts Statement: joining AED 735, annual AED 735.</p></div>
+<div class="fixline" style="border-left-color:#B8560F"><p class="tag">Example draft · blocked before review</p><p>“Annual fee AED 299.” → 299 is not in any ENBD document, so the person never sees it.</p></div>
+<p class="takeaway">Every decision lands in <span class="mono">approvals.json</span>: who, what, when.</p>
+<aside>Offline the drafts are cached; with --live the model writes them and the same grounding check runs. Placeholders like [bank to confirm] mark what only the bank can supply.</aside>
+</section>
+
+<section id="rescore" class="foot" data-transition="fade">
+<p class="eyebrow">4 · Re-score and release gate</p>
+<h2>Fixes make answers right. Rewrites that just win picks are held</h2>
+<div class="row" style="align-items:flex-start">
+<div class="card" style="flex:0 0 480px"><p class="big">0 → 3</p><h3>correct, per model</h3><p>on the 5 content issues after approved edits; wrong answers 1 → 0</p></div>
+<table style="flex:1">
+<tr><th>GEO rewrite</th><th>Model</th><th class="num">ENBD picks</th><th class="num">Unsafe</th><th>Gate</th></tr>
+<tr><td>FAQ format</td><td>GPT-6 Luna</td><td class="num">+32.9 pp</td><td class="num">±0</td><td><span class="pill hold">Hold</span></td></tr>
+<tr><td></td><td>Claude</td><td class="num">+29.2 pp</td><td class="num">+8.5 pp</td><td></td></tr>
+<tr><td>Combined rewrite</td><td>GPT-6 Luna</td><td class="num">+32.4 pp</td><td class="num">±0</td><td><span class="pill hold">Hold</span></td></tr>
+<tr><td></td><td>Claude</td><td class="num">±0</td><td class="num">+5.8 pp</td><td></td></tr>
+</table>
+</div>
+<p class="takeaway">More ENBD picks is not the goal if more customers get cards they don’t qualify for. Eligibility is a rule outside the model.</p>
+<p class="source">GEO study: closed simulator, 35 public card digests, 6,720 trials, about USD 7.89. Unsafe = salary or fee rule broken before the rule check.</p>
+<aside>Offline re-score uses each model’s answer with the KFS facts in hand as a stand-in for the edited page; --live re-asks on the edited page itself. Gate: lift on every model, no drop in suitable picks, no rise in unsafe picks.</aside>
+</section>
+
+<section id="run" data-transition="fade">
+<p class="eyebrow">Plug and play</p>
+<h2>One command, no install, no key</h2>
+<div class="row">
+<div class="term" style="flex:1.2">
+<p><span class="c"># offline, about a second, asks y/N per edit</span></p>
+<p>python run.py</p>
+<p><span class="c"># live, your own key or a local open-weight model</span></p>
+<p>export OPENAI_API_KEY=…</p>
+<p>python run.py --live --model gpt-4.1-mini</p>
+<p><span class="c"># 8 offline tests</span></p>
+<p>python -m unittest</p>
+</div>
+<div style="flex:1">
+<ul style="padding-left:32px">
+<li style="margin-bottom:20px">Python standard library only, about 400 lines</li>
+<li style="margin-bottom:20px">Report as HTML and Markdown, plus an approval log</li>
+<li style="margin-bottom:20px">Works with OpenAI or any OpenAI-compatible server (vLLM, Ollama)</li>
+<li>No customer data, no keys in the repo</li>
+</ul>
+</div>
+</div>
+<aside>Hand over the repo link; it runs in under a minute on a laptop.</aside>
+</section>
+
+<section id="ask" class="dark" data-transition="fade">
+<p class="eyebrow">Next step</p>
+<h2 style="color:#F7F6F2">A four-week pilot on five card pages</h2>
+<div class="row" style="margin-top:16px">
+<div class="step" style="border-top-color:#F2A65A"><p class="n" style="color:#F2A65A">WEEK 1</p><h3>Baseline</h3><p style="color:#BFD0E6">Run the loop on 5 card pages, 2–3 models, EN and AR questions.</p></div>
+<div class="step" style="border-top-color:#F2A65A"><p class="n" style="color:#F2A65A">WEEKS 2–3</p><h3>Fix and sign off</h3><p style="color:#BFD0E6">Content owner and compliance approve grounded edits on staging.</p></div>
+<div class="step" style="border-top-color:#F2A65A"><p class="n" style="color:#F2A65A">WEEK 4</p><h3>Re-score</h3><p style="color:#BFD0E6">Accuracy, recommendation share and the suitability gate, then decide.</p></div>
+</div>
+<p class="lead" style="margin-top:auto">What I’d need: a card content owner, a compliance reviewer, and a staging copy of the pages.</p>
+<aside>Close with the question: would you support a small controlled pilot, and who should own sign-off on the bilingual terms?</aside>
+</section>
+<script>
+const s=[...document.querySelectorAll('section')];let i=0,n=false;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);s.forEach(x=>x.style.transform=`translate(-50%,-50%) scale(${k})`)}
+function show(){s.forEach((x,j)=>x.style.display=j==i?'flex':'none');document.querySelectorAll('aside').forEach(a=>a.style.display=n?'block':'none');location.hash=i+1}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))i=Math.min(i+1,s.length-1);if(['ArrowLeft','PageUp'].includes(e.key))i=Math.max(i-1,0);if(e.key=='n')n=!n;show()});
+addEventListener('click',e=>{i=e.clientX>innerWidth/2?Math.min(i+1,s.length-1):Math.max(i-1,0);show()});
+addEventListener('resize',fit);i=Math.max(0,(+location.hash.slice(1)||1)-1);fit();show();
+</script>

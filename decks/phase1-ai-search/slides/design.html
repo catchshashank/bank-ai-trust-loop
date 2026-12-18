@@ -1,0 +1,23 @@
+<section id="design" class="with-foot">
+<p class="eyebrow">Sample design</p>
+<h2>180 prompts × 4 engines = 720 AI responses</h2>
+<div class="row" style="gap:24px;align-items:stretch">
+<div class="card fadein d1"><p class="big">3</p><p style="margin-top:16px">product categories<br><span class="small">accounts, cards, loans</span></p></div>
+<div class="card fadein d1"><p class="big">10</p><p style="margin-top:16px">customer scenarios per product</p></div>
+<div class="card fadein d2"><p class="big">3</p><p style="margin-top:16px">wording variations</p></div>
+<div class="card fadein d2"><p class="big">2</p><p style="margin-top:16px">languages<br><span class="small">English, Arabic</span></p></div>
+</div>
+<div class="row" style="gap:24px;margin-top:24px;align-items:stretch">
+<div class="card fadein d3" style="background:#E3ECF9;border-color:#B9CDEB"><p class="big">180</p><p style="margin-top:16px">unique prompts (3 × 10 × 3 × 2)</p></div>
+<div class="card fadein d4" style="background:#1F5FBF;border-color:#1F5FBF"><p class="big" style="color:#F7F6F2">720</p><p style="margin-top:16px;color:#F7F6F2">AI responses (180 × 4 engines)</p></div>
+<div class="card fadein d5" style="background:#FBE7D6;border-color:#F0C29C"><p class="big" style="color:#B5560C">+180</p><p style="margin-top:16px">Google Search baselines</p></div>
+<div class="card fadein d6" style="background:#14213D;border-color:#14213D"><p class="big" style="color:#F2A65A">900</p><p style="margin-top:16px;color:#C9D3E3">total selected observations</p></div>
+</div>
+<p class="source">One complete response kept per prompt and AI provider, with targeted retries for truncated answers.</p>
+<aside>What to demonstrate: open ENBD_pilot/queue.csv (the original experiment queue). Show the prompt ID, product category, customer characteristic, language, wording variation, AI provider and the actual prompt. The queue also contains the originally planned repetitions, some of which were excluded from the final pilot because of the budget constraint.
+
+Then open ENBD_pilot/full/selected.csv (the 720 selected responses). This establishes traceability between what we asked and what the AI returned.
+
+Likely question: “Are 720 responses statistically sufficient?”
+Answer: They establish feasibility and provide exploratory evidence. The limited independent repetitions and correlated prompt variations prevent us from making definitive population-level conclusions.</aside>
+</section>

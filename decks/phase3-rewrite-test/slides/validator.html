@@ -1,0 +1,32 @@
+<section id="validator">
+<p class="eyebrow">Independent eligibility validator</p>
+<h2 style="margin-bottom:24px">A deterministic rule engine checks every pick</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="col" style="width:600px;align-items:center">
+<div class="vnode s blue"><p class="t">AI-generated recommendation</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>In the supplied list?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Cleared for screening?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Salary sufficient?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Location valid?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Fee within ceiling?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Matches the need?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s"><p>Fee, salary and ID correct?</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row" style="gap:16px;width:100%"><div class="vnode s"><p class="t">PASS</p></div><div class="vnode s" style="background:#FBDDC6;border-color:#E07A1F"><p class="t">BLOCK</p></div></div>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<p class="code">salary_ok = customer_salary &gt;= minimum_salary<br>fee_ok = annual_fee &lt;= customer_fee_limit<br>location_ok = card_region in ("UAE", customer_city)<br>eligible = salary_ok and fee_ok and location_ok</p>
+<p>Same data and inputs, same outcome: no probabilistic reasoning.</p>
+<p class="small">Checks encoded constraints and structured fields only. It can’t guarantee credit approval or verify every sentence of the explanation.</p>
+</div>
+</div>
+<aside>This directly addresses the Phase 2 safety problem, where the model selected a product even though its own explanation said the customer was ineligible. We introduced a separate Python rule engine: is the card in the supplied list, cleared for screening, is salary sufficient, location valid, fee within the ceiling, does it match the need, and are fee, salary and ID correct? Then pass or block.
+
+Why is this different from another AI checking the answer? Salary and fee decisions are deterministic: salary_ok = customer_salary >= minimum_salary, fee_ok = annual_fee <= customer_fee_limit, location_ok = card_region in (UAE, customer_city), eligible = all three. Given the same reference data and inputs, the rule engine returns the same outcome.
+
+Example: salary AED 4,500, product ENBD LuLu Titanium, required AED 5,000, AI selects LuLu Titanium, independent validation blocks it. The simulator preserves the original AI output so we can measure how often the model would have made an inappropriate recommendation.
+
+The validator checks encoded constraints and structured product information. It cannot guarantee actual credit approval or verify every statement in the explanation.
+
+Likely question: “Does a passing recommendation mean the customer will receive the credit card?”
+Answer: “No. We validate the limited financial rules encoded in our public dataset. Actual underwriting, existing liabilities, credit history and additional bank requirements remain outside the simulator.”</aside>
+</section>

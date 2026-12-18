@@ -1,0 +1,30 @@
+<section id="f2" class="with-foot">
+<p class="eyebrow">Finding 2 · Language</p>
+<h2>V5 helped Arabic retrieval a lot and hurt English</h2>
+<div class="row" style="gap:72px">
+<div class="col" style="flex:1.6;gap:36px">
+<div class="legend" style="margin:0"><p><span class="sw" style="background:#8EA3BE"></span>V0 baseline</p><p><span class="sw" style="background:#1F5FBF"></span>V5 combined</p></div>
+<div class="col" style="gap:10px">
+<h3 style="margin:0">English · first-place retrieval</h3>
+<div class="bar"><div class="track"><div class="fill" style="width:60%"></div></div><p class="val" style="width:130px">60.0%</p></div>
+<div class="bar"><div class="track"><div class="fill main" style="width:40%"></div></div><p class="val" style="width:130px">40.0%</p></div>
+</div>
+<div class="col" style="gap:10px">
+<h3 style="margin:0">Arabic · first-place retrieval</h3>
+<div class="bar"><div class="track"><div class="fill" style="width:33.3%"></div></div><p class="val" style="width:130px">33.3%</p></div>
+<div class="bar"><div class="track"><div class="fill main" style="width:100%"></div></div><p class="val" style="width:130px">100.0%</p></div>
+</div>
+</div>
+<div class="col" style="flex:1;gap:24px;justify-content:center">
+<div class="card" style="flex:none"><p class="big" style="color:#B5560C">−20.0 pp</p><p style="margin-top:12px">English</p></div>
+<div class="card" style="flex:none"><p class="big">+66.7 pp</p><p style="margin-top:12px">Arabic: all 15 eligible scenarios ranked the target first</p></div>
+</div>
+</div>
+<p class="source">Only 15 scenarios per language with a keyword algorithm: a hypothesis to test, not proof for public AI search.</p>
+<aside>English: V0 60.0% first-place, V5 40.0%, change −20.0 pp. Arabic: V0 33.3%, V5 100.0%, change +66.7 pp. All 15 eligible Arabic scenarios retrieved their target first under V5.
+
+Be careful: these are only 15 scenarios using a simplified keyword-based algorithm. Present it as a hypothesis for further investigation, not a claim that rewriting Arabic webpages will produce equivalent improvements on public search platforms.
+
+Likely question: “Does the Arabic improvement mean we should rewrite all our Arabic webpages?”
+Answer: “It gives us a reason to test Arabic FAQ optimization more extensively. We need to validate it across additional retrieval methods and realistic unbranded queries before recommending a production change.”</aside>
+</section>

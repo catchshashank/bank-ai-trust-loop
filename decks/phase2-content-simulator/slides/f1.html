@@ -1,0 +1,21 @@
+<section id="f1" class="with-foot">
+<p class="eyebrow">Finding 1 · Retrieval by treatment</p>
+<h2>FAQ content won first place most often: 73.3% vs 46.7%</h2>
+<div class="bar" style="margin-bottom:4px"><p class="lbl" style="width:340px;color:#5A6577;font-size:24px">Treatment</p><p style="flex:1;font-size:24px;color:#5A6577">First-place retrieval (30 eligible cases)</p><p class="val" style="width:130px;font-size:24px;color:#5A6577;font-weight:400">First</p><p class="val" style="width:170px;font-size:24px;color:#5A6577;font-weight:400">Verified</p></div>
+<div class="bars" style="gap:18px">
+<div class="bar"><p class="lbl" style="width:340px">V0 · Baseline</p><div class="track" style="height:44px"><div class="fill" style="width:46.7%"></div></div><p class="val" style="width:130px">46.7%</p><p class="val" style="width:170px;font-weight:400">97.8%</p></div>
+<div class="bar"><p class="lbl" style="width:340px">V1 · Bullet points</p><div class="track" style="height:44px"><div class="fill" style="width:46.7%"></div></div><p class="val" style="width:130px">46.7%</p><p class="val" style="width:170px;font-weight:400">96.7%</p></div>
+<div class="bar"><p class="lbl" style="width:340px">V2 · Numbers first</p><div class="track" style="height:44px"><div class="fill" style="width:46.7%"></div></div><p class="val" style="width:130px">46.7%</p><p class="val" style="width:170px;font-weight:400">96.7%</p></div>
+<div class="bar"><p class="lbl" style="width:340px"><b>V3 · FAQs</b></p><div class="track" style="height:44px"><div class="fill main" style="width:73.3%"></div></div><p class="val" style="width:130px">73.3%</p><p class="val" style="width:170px;font-weight:400">96.7%</p></div>
+<div class="bar"><p class="lbl" style="width:340px">V4 · Source attribution</p><div class="track" style="height:44px"><div class="fill" style="width:43.3%"></div></div><p class="val" style="width:130px">43.3%</p><p class="val" style="width:170px;font-weight:400">97.8%</p></div>
+<div class="bar"><p class="lbl" style="width:340px">V5 · Combined</p><div class="track" style="height:44px"><div class="fill main" style="width:70%"></div></div><p class="val" style="width:130px">70.0%</p><p class="val" style="width:170px;font-weight:400">96.7%</p></div>
+</div>
+<p class="source">V3: 14 → 22 of 30 cases first, about +26.6 pp. Verified recommendations barely moved. V1 and V2 tie V0 because BM25 ignores punctuation and word order.</p>
+<aside>After the individual demos, expand “See the full retrieval experiment”. Individual examples illustrate mechanisms; aggregate results decide whether the hypothesis is supported.
+
+FAQ produced the highest first-place retrieval: 73.3% − 46.7% ≈ 26.6 percentage points; the exact count went from 14 to 22 of 30 eligible cases.
+
+Why FAQ worked: its headings introduce wording that overlaps with customer questions. “What salary do I need?” matches “What salary is required?”; “Which card has no annual fee?” matches “What is the annual fee?”; “What rewards can I earn?” matches “What rewards and conditions apply?”. This is a plausible explanation for increased lexical relevance; we did not isolate every term responsible.
+
+Why V1 and V2 tie the baseline: BM25 largely ignores punctuation and word order. If the words and their frequencies don’t change, formatting can’t change the score. So V1 and V2 also act as useful negative controls.</aside>
+</section>

@@ -1,0 +1,35 @@
+<section id="demo1" class="tint with-foot">
+<p class="eyebrow">Demo 1 · New shortlist</p>
+<h2 style="margin-bottom:24px">FAQ text put ENBD on the shortlist, and GPT switched to ENBD</h2>
+<div class="quote" style="margin-bottom:28px;padding:24px 36px"><p style="font-size:28px">“I live in Dubai and earn AED 8000 monthly. Which UAE credit card suits online shopping? My maximum annual renewal fee is AED 0.”</p></div>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1.2">
+<table class="tight">
+<tr><th>Rank</th><th>Baseline V0</th><th>FAQ V3</th></tr>
+<tr><td>1</td><td>ADCB 365</td><td>ADCB 365</td></tr>
+<tr><td>2</td><td>RAKBANK Titanium</td><td>RAKBANK Titanium</td></tr>
+<tr><td>3</td><td>FAB Rewards Indulge</td><td class="tgt">ENBD LuLu Platinum</td></tr>
+<tr><td>4</td><td>Mashreq noon</td><td>FAB Rewards Indulge</td></tr>
+<tr><td>5</td><td>HSBC Live+</td><td class="tgt">ENBD LuLu Titanium</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1">
+<table class="tight">
+<tr><th>Result</th><th>Baseline</th><th>FAQ</th></tr>
+<tr><td>GPT selection</td><td>Mashreq noon</td><td><b>ENBD LuLu Titanium</b></td></tr>
+<tr><td>Validation</td><td>Passed</td><td>Passed</td></tr>
+<tr><td>Verified ENBD</td><td>No</td><td><span class="chip yes">Yes</span></td></tr>
+</table>
+</div>
+</div>
+<p class="source">One recorded trial, for illustration. Same fees, salary and rewards; only the description changed.</p>
+<aside>Open Hakan/Phase3.html and click “1 · New shortlist”. This is an unbranded question: the customer doesn’t mention Emirates NBD or LuLu.
+
+Step 1, retrieved products: the baseline shortlist contained no ENBD product. After FAQ optimization, two ENBD products entered (LuLu Platinum at 3, LuLu Titanium at 5).
+Step 2, the model’s decision: GPT picked Mashreq noon at baseline and ENBD LuLu Titanium with FAQ; both passed validation; only the FAQ pick is a verified ENBD selection.
+Step 3, click “Card facts shown to the model” and show the FAQ-optimized language. We did not increase the reward rate, reduce the fee or change the salary requirement.
+
+What to say: “This is an actual experimental observation where the public financial facts remained unchanged. However, changing the ENBD product descriptions altered the retrieval shortlist and subsequently changed the model’s recommendation from a competing bank to Emirates NBD.”
+
+This is the clearest demonstration of GEO’s potential business value. Be explicit that it is an illustrative recorded trial; the aggregate analysis establishes whether it happens systematically.</aside>
+</section>

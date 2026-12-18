@@ -1,0 +1,32 @@
+<section id="arch">
+<p class="eyebrow">How the expanded simulator works</p>
+<h2 style="margin-bottom:24px">Discovery, reasoning and validation are separate stages</h2>
+<div class="row" style="gap:80px;flex:1">
+<div class="col" style="width:660px;align-items:center">
+<div class="vnode s fadein d1"><p class="t">Customer question</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s fadein d1"><p class="t">Bilingual query processing</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row fadein d2" style="gap:16px;width:100%"><div class="vnode s warmn"><p class="t">Keyword · BM25</p></div><div class="vnode s warmn"><p class="t">Semantic · embeddings</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s warmn fadein d2"><p class="t">Hybrid · Reciprocal Rank Fusion</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape><p>top 5 credit cards</p></div>
+<div class="row fadein d3" style="gap:16px;width:100%"><div class="vnode s blue"><p class="t">GPT-6 Luna</p></div><div class="vnode s blue"><p class="t">Claude Haiku 4.5</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape><p>raw recommendation</p></div>
+<div class="vnode s fadein d4" style="border-width:3px"><p class="t">Independent rule engine</p></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="row fadein d5" style="gap:16px;width:100%"><div class="vnode s"><p class="t">Verified selection</p></div><div class="vnode s" style="background:#FBDDC6;border-color:#E07A1F"><p class="t">Blocked decision</p></div></div><div class="vstep s"><x-shape kind="arrow-down" style="background:#8EA3BE;width:20px;height:20px;flex:none"></x-shape></div>
+<div class="vnode s fadein d6"><p class="t">Analytics and dashboard</p></div>
+</div>
+<div class="col" style="flex:1;justify-content:center">
+<table>
+<tr><th>Component</th><th>Technology</th><th>Purpose</th></tr>
+<tr><td>Knowledge base</td><td>Python, CSV, JSON</td><td>Store product facts</td></tr>
+<tr><td>Retrieval</td><td>BM25 and embeddings</td><td>Discover relevant cards</td></tr>
+<tr><td>Ranking</td><td>Reciprocal Rank Fusion</td><td>Combine retrieval methods</td></tr>
+<tr><td>Generation</td><td>GPT and Claude APIs</td><td>Generate recommendations</td></tr>
+<tr><td>Validation</td><td>Deterministic Python rules</td><td>Check financial constraints</td></tr>
+</table>
+</div>
+</div>
+<aside>Walk the flow: the customer question goes through bilingual query processing, then two retrieval methods (keyword BM25 and semantic embeddings), combined by hybrid Reciprocal Rank Fusion. The top five cards go to two models, GPT-6 Luna and Claude Haiku 4.5. Each raw recommendation goes through an independent rule engine, which either verifies the selection or blocks it. Everything feeds analytics and the dashboard.
+
+What to say: “The architecture separates information discovery, AI-based reasoning and financial validation. This means we can independently investigate whether a failure occurred during retrieval, recommendation or validation.”
+
+Likely question: “Why did you choose Claude Haiku instead of Opus?”
+Answer: “Phase 3 required thousands of generation requests with an independent model family. Haiku provided a cost-efficient way to test cross-model consistency. The findings apply to the specific model configurations evaluated.”</aside>
+</section>

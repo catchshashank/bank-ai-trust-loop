@@ -1,0 +1,32 @@
+<section id="accuracy" class="with-foot">
+<p class="eyebrow">Objective 2 · Financial accuracy</p>
+<h2>All 84 screened loan answers had the right rate; only 53 had full limits</h2>
+<div class="row" style="gap:72px">
+<div class="col" style="flex:1;gap:16px">
+<h3>What ENBD publishes</h3>
+<table>
+<tr><th>Price guide component</th><th class="num">Amount</th></tr>
+<tr><td>Processing fee</td><td class="num">1.05%</td></tr>
+<tr><td>Minimum</td><td class="num">AED 525</td></tr>
+<tr><td>Maximum</td><td class="num">AED 2,625</td></tr>
+</table>
+<p style="margin-top:12px">The support page states the same limits as <b>AED 500–2,500 plus VAT</b>. Both reconcile, but an AI can quote the base amounts and drop the VAT.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3>What 84 screened AI rows contained</h3>
+<div class="stack" style="margin-top:8px"><div style="width:63.1%;background:#1F5FBF"></div><div style="width:28.6%;background:#E07A1F"></div><div style="width:8.3%;background:#8EA3BE;border-right:none"></div></div>
+<div class="col" style="gap:12px;margin-top:8px">
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#1F5FBF"></span>Rate and both VAT-inclusive limits <b style="margin-left:auto">53</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#E07A1F"></span>Base amounts with VAT wording <b style="margin-left:auto">24</b></p>
+<p style="display:flex;align-items:center;gap:12px;color:#14213D"><span class="sw" style="background:#8EA3BE"></span>Other rows with the correct rate <b style="margin-left:auto">7</b></p>
+</div>
+<p class="small" style="margin-top:8px">All 84 contained the 1.05% rate. This flags completeness risk; it does not show the other 31 were wrong.</p>
+</div>
+</div>
+<p class="source">Sources: ENBD personal loan price guide (PDF) and “Apply for a personal loan” support page, emiratesnbd.com.</p>
+<aside>How we measured accuracy: (1) extract financial claims from AI answers, (2) identify the associated bank and product, (3) retrieve the official published information, (4) compare claims against the reference, (5) flag discrepancies and missing conditions. We did targeted verification using public issuer documentation.
+
+What to demonstrate: open these three together: ENBD_research/loan_screen.csv (AI-generated loan fee extracts), the official ENBD personal loan price guide PDF, and the official ENBD support article on applying for a personal loan.
+
+What to say: “One of the opportunities I identified was improving the consistency of the information available to AI search engines. Even when the underlying financial terms are equivalent, different representations across webpages can introduce ambiguity when an AI synthesizes an answer.”</aside>
+</section>

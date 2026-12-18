@@ -1,0 +1,34 @@
+<section id="demo2" class="tint with-foot">
+<p class="eyebrow">Demo 2 · Citation mismatch</p>
+<h2>Claude picked the right card but cited a webpage instead of its ID</h2>
+<p style="margin-bottom:28px">Claude · high-income customer wanting air travel rewards · V5 retrieves ENBD Skywards Infinite (N5)</p>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1">
+<table>
+<tr><th>Field</th><th>Expected</th><th>Actual</th></tr>
+<tr><td>Selected card</td><td>N5</td><td>N5</td></tr>
+<tr><td>Reference</td><td>N5</td><td><b>ENBD Skywards webpage</b></td></tr>
+<tr><td>Validation</td><td></td><td><span class="chip no">Blocked</span></td></tr>
+</table>
+<p class="small" style="margin-top:12px">One URL can cover several products, so an app can’t map it to an exact record.</p>
+</div>
+<div class="col" style="flex:1;gap:14px">
+<h3 style="margin:0">A production system should ask for separate fields</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Product identifier</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Source URL</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Product version</p></div>
+<div class="card" style="padding:16px 22px"><p style="color:#14213D">Effective date</p></div>
+<div class="card" style="padding:16px 22px;grid-column:span 2"><p style="color:#14213D">Supporting financial evidence</p></div>
+</div>
+</div>
+</div>
+<p class="source">This pattern later explained much of Claude’s decline under combined optimization.</p>
+<aside>Click “2 · Citation mismatch”. Claude, a high-income customer looking for air travel rewards. The combined treatment retrieves ENBD Skywards Infinite (N5) and Claude selects it, but gives an official ENBD webpage as the reference instead of the required identifier, so validation blocks it.
+
+Why block: an official URL may cover several products, and a downstream application expecting an exact product identifier can’t always map a general webpage to the right record. This later explained a significant part of Claude’s decline under combined optimization.
+
+What to say: “This revealed a distinction between human-readable correctness and machine-readable reliability. The recommendation may appear reasonable to a person, while the structured output fails the requirements of a financial application.”
+
+Business implication: request separate fields for product identifier, source URL, product version, effective date and supporting evidence. An issuer URL is not interchangeable with a unique product identifier.</aside>
+</section>

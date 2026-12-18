@@ -64,3 +64,7 @@ Live mode drafts the fixes with the model (every number is still checked against
 ## Limits
 
 Small samples (10 questions, 2 models, one run): direction, not significance. The offline re-score uses the answer each model gave with the KFS in front of it as a stand-in for the edited page; `--live` tests the edited page itself. Fixes contain `[bank to confirm]` placeholders where the bank's own input is needed. Nothing here is published to any website.
+
+## Decks
+
+The consolidated deck and the three GEO phase decks are in [`decks/`](decks/README.md). Open the `.html` files in a browser.

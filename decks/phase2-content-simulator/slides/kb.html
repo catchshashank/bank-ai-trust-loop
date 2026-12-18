@@ -1,0 +1,34 @@
+<section id="kb" class="with-foot">
+<p class="eyebrow">Step 1 · Knowledge base</p>
+<h2>Six credit cards, three of them ENBD’s, as machine-readable facts</h2>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1">
+<table>
+<tr><th>Bank</th><th>Credit card</th><th>Role</th></tr>
+<tr class="hi"><td>ENBD</td><td>noon One Visa</td><td>Intervention</td></tr>
+<tr class="hi"><td>ENBD</td><td>LuLu 247 Titanium</td><td>Intervention</td></tr>
+<tr class="hi"><td>ENBD</td><td>Duo</td><td>Intervention</td></tr>
+<tr><td>ADCB</td><td>365 Cashback</td><td>Competitor control</td></tr>
+<tr><td>FAB</td><td>Cashback</td><td>Competitor control</td></tr>
+<tr><td>Mashreq</td><td>Cashback</td><td>Competitor control</td></tr>
+</table>
+<p class="small" style="margin-top:16px">Measurable facts: minimum salary, annual fees, reward rates, spending thresholds, geographic restrictions, reward limits.</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<h3 style="margin:0">One record, simplified</h3>
+<p class="code">{<br>&nbsp;&nbsp;"name": "Emirates NBD LuLu 247 Titanium",<br>&nbsp;&nbsp;"salary": 5000,<br>&nbsp;&nbsp;"fee": 0,<br>&nbsp;&nbsp;"benefit": "3.5% LuLu Points on eligible<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LuLu purchases",<br>&nbsp;&nbsp;"source": "Official Emirates NBD product page"<br>}</p>
+<div class="card" style="flex:none;padding:24px 28px;background:#FBE7D6;border-color:#F0C29C"><p style="color:#14213D"><b>Caveat:</b> Phase 3 found conflicting official information on Duo’s renewal fee. Phase 2 used the zero-fee figure from its product page.</p></div>
+</div>
+</div>
+<p class="source">The real knowledge base holds English and Arabic descriptions plus official source URLs.</p>
+<aside>Why these products: they cover different customer preferences while overlapping enough to create competition, and they contain measurable financial characteristics.
+
+What to demonstrate: open Phase2/facts.json and the official LuLu 247 Titanium product page on emiratesnbd.com. Show how public product information was converted into structured, machine-readable information.
+
+What to say: “The first step was to establish a reference dataset of financial facts. The simulator uses this dataset both to construct the content presented to the AI and to evaluate whether the resulting recommendation is accurate.”
+
+Mention the Duo limitation proactively: during Phase 3 we found conflicting official information about Duo’s renewal fee. Phase 2 used the zero-fee assumption from its public product page; Phase 3 put Duo under review. This shows why maintaining reliable financial reference data is itself part of the proposed solution.
+
+Likely question: “Why did you use only six cards?”
+Answer: “The first objective was to establish whether the experimental framework worked. A smaller knowledge base allowed us to isolate and examine its behaviour. It subsequently exposed a ceiling effect that justified expanding the competitive universe.”</aside>
+</section>

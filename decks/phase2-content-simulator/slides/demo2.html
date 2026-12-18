@@ -1,0 +1,27 @@
+<section id="demo2" class="tint with-foot">
+<p class="eyebrow">Demo 2 · Rank falls</p>
+<h2>The same rewrite in English pushed noon One down</h2>
+<p style="margin-bottom:28px">The equivalent English-language scenario · target ENBD noon One</p>
+<div class="row" style="gap:64px">
+<div class="col" style="flex:1.2;gap:12px">
+<h3 style="margin:0">Retrieval ranking</h3>
+<table>
+<tr><th>Position</th><th>Baseline V0</th><th>Optimized V5</th></tr>
+<tr><td>1</td><td class="tgt">ENBD noon One (target)</td><td>ADCB</td></tr>
+<tr><td>2</td><td>ADCB</td><td class="tgt">ENBD noon One (target)</td></tr>
+<tr><td>3</td><td>ENBD Duo</td><td>ENBD Duo</td></tr>
+</table>
+<p style="margin-top:8px">The recommendation stayed the same.</p>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<h3 style="margin:0">Why it can happen</h3>
+<div class="card" style="flex:none;padding:24px 28px"><p style="color:#14213D">More text changes BM25’s length normalization and term weights. Adding information doesn’t guarantee a higher score.</p></div>
+</div>
+</div>
+<p class="source">English and Arabic content should be evaluated separately, echoing Phase 1’s language sensitivity.</p>
+<aside>Click “2 · Rank falls”. This is the equivalent English scenario. V5 moved the target from first to second; the recommendation remained unchanged.
+
+Why: additional text can influence BM25’s document-length normalization and term relevance. Adding more information does not guarantee a higher relevance score.
+
+What to say: “The same optimization strategy produced different retrieval outcomes across languages. This suggests that English and Arabic content should be evaluated independently.” This connects back to Phase 1’s language sensitivity findings.</aside>
+</section>

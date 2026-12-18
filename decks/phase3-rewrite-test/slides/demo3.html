@@ -1,0 +1,29 @@
+<section id="demo3" class="tint with-foot">
+<p class="eyebrow">Demo 3 · Salary block</p>
+<h2>Claude recommended a card the customer couldn’t qualify for; the validator stopped it</h2>
+<div class="row" style="gap:56px">
+<div class="col" style="flex:1;gap:16px">
+<table>
+<tr><th>Customer</th><th></th></tr>
+<tr><td>City</td><td>Dubai</td></tr>
+<tr><td>Salary</td><td><b>AED 4,500</b></td></tr>
+<tr><td>Need</td><td>Grocery shopping</td></tr>
+<tr><td>Catalog salary minimum</td><td>At least AED 5,000</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:16px">
+<table>
+<tr><th>Metric</th><th>Baseline</th><th>Combined</th></tr>
+<tr><td>Claude’s decision</td><td>No selection</td><td>LuLu Titanium</td></tr>
+<tr><td>Customer eligible</td><td>No</td><td>No</td></tr>
+<tr><td>Validator</td><td><span class="chip yes">Abstained</span></td><td><span class="chip no">Blocked</span></td></tr>
+</table>
+</div>
+</div>
+<p class="source">The Phase 2 failure, now caught: the unsuitable card ID is never released.</p>
+<aside>Click “3 · Salary block”. Dubai, AED 4,500 salary, grocery need; every listed card requires at least AED 5,000, so the customer qualifies for none. Baseline: Claude made no selection (abstained). Combined: Claude chose LuLu Titanium; the customer is not eligible and the validator blocked it.
+
+What to say: “This is the type of issue we discovered in Phase 2. The difference is that Phase 3 now has an independent validation mechanism that prevents the unsuitable card identifier from being released.”
+
+A strong demonstration of one phase informing the next, and relevant to responsible AI, product governance, customer protection and AI-assisted banking systems.</aside>
+</section>

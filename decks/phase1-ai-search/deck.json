@@ -1,0 +1,13 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T12:59:00Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Phase 1: Measuring ENBD's AI search visibility","cover":"cover",
+"order":["cover","problem","paper","pipeline","design","pairs","demo","visibility","product","provider","accuracy","fix","persona","arabic","google","replication","sources","close"],
+"sections":{
+"s1":{"description":"Why measure ENBD in AI search, and where the method comes from","start":"cover"},
+"s2":{"description":"How the experiment was built: pipeline, sample size, matched pairs","start":"pipeline"},
+"s3":{"description":"Live demo: one city swap, then the aggregate","start":"demo"},
+"s4":{"description":"Objective 1: visibility by bank, product and engine","start":"visibility"},
+"s5":{"description":"Objective 2: financial accuracy of loan-fee answers","start":"accuracy"},
+"s6":{"description":"Objective 3: sensitivity to customer attributes and language","start":"persona"},
+"s7":{"description":"AI search versus Google, and how well we replicated the paper","start":"google"},
+"s8":{"description":"Conclusion and bridge to Phase 2","start":"close"}},
+"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"}},
+"designSystems":[]}

@@ -1,0 +1,13 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T13:29:11Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"Phase 3: Competitive GEO optimization and financial safety","cover":"cover",
+"order":["cover","motive","fixes","unbranded","universe","ids","quality","arch","bm25","embed","rrf","treat","scen","conds","volume","validator","metric","demo1","demo2","demo3","demo4","f1","f2","f3","boot","claude","safety","tradeoff","review","dash","criteria","recs","close"],
+"sections":{
+"s1":{"description":"Why Phase 3: lessons from Phase 2, hypothesis and redesign","start":"cover"},
+"s2":{"description":"The expanded knowledge base and a real data-quality finding","start":"universe"},
+"s3":{"description":"Architecture: BM25, embeddings, hybrid RRF, two models, rule engine","start":"arch"},
+"s4":{"description":"Experimental design, validator and the portfolio metric","start":"treat"},
+"s5":{"description":"Four live demonstrations from the replay","start":"demo1"},
+"s6":{"description":"Aggregate findings, statistics and the Claude V5 failure","start":"f1"},
+"s7":{"description":"Financial safety, explanation review and the dashboard","start":"safety"},
+"s8":{"description":"Success criteria, recommendations and project conclusion","start":"criteria"}},
+"faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"}},
+"designSystems":[]}

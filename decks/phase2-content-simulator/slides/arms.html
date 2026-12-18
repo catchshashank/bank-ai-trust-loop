@@ -1,0 +1,28 @@
+<section id="arms" class="with-foot">
+<p class="eyebrow">Step 5 · Two experiments</p>
+<h2>Separating “found it” from “understood it”</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="card col" style="align-items:center;gap:0">
+<p class="eyebrow" style="align-self:flex-start">Experiment A · Retrieval and generation</p>
+<div class="vnode" style="margin-top:12px"><p>Customer question</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode warmn"><p>BM25 searches six cards</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p>Top three, in a controlled shuffled order</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode blue"><p>GPT recommends</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p>Evaluate</p></div>
+</div>
+<div class="card col" style="align-items:center;gap:0">
+<p class="eyebrow" style="align-self:flex-start">Experiment B · Fixed-context control</p>
+<div class="vnode" style="margin-top:12px"><p>Customer question</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode warmn"><p>All six cards supplied</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode blue"><p>GPT recommends</p></div><div class="vstep"><x-shape kind="arrow-down" style="background:#8EA3BE;width:24px;height:24px;flex:none"></x-shape></div>
+<div class="vnode"><p>Evaluate</p></div>
+<p class="small" style="margin-top:20px;align-self:flex-start">No card can be lost to poor retrieval.</p>
+</div>
+</div>
+<p class="source">Shuffling (fixed seed) guards against position bias, but it also hides retrieval rank from the model.</p>
+<aside>We wanted to distinguish two explanations for an improvement: the optimization helps the system retrieve an ENBD product, or it helps the AI interpret the product once retrieved.
+
+Experiment A tests the combined retrieval and recommendation process. Experiment B supplies all six cards, so a product cannot disappear because of poor retrieval.
+
+Why shuffle? Language models can be position-sensitive and over-select the first or last product. We shuffled presentation order with a reproducible seed, keeping corresponding orders consistent across treatment comparisons, so we would not mistake a position effect for content quality. The trade-off: it also removed the direct influence of retrieval position on recommendation. That became important in the results.</aside>
+</section>

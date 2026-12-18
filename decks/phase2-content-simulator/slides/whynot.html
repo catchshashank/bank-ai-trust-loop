@@ -1,0 +1,20 @@
+<section id="whynot" class="with-foot">
+<p class="eyebrow">Why no uplift</p>
+<h2>Four reasons better rank didn’t change the pick</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+<div class="card fadein d1"><p class="eyebrow">1 · Ceiling effect</p><p style="color:#14213D">Baseline was already 97.8%. Most possible gain: <b>2.2 pp</b>. The planned 10-point target was unreachable.</p></div>
+<div class="card fadein d2"><p class="eyebrow">2 · Always retrieved</p><p style="color:#14213D">Every eligible target was in the top three. V0 and V5 sent the same three records in all 72 scenarios.</p></div>
+<div class="card fadein d3"><p class="eyebrow">3 · Shuffled order</p><p style="color:#14213D">Duo–noon–LuLu and noon–Duo–LuLu both reached the model as LuLu → Duo → noon. It never saw the better rank.</p></div>
+<div class="card fadein d4"><p class="eyebrow">4 · Merchant-named questions</p><p style="color:#14213D">“Which card for LuLu purchases?” has one obvious answer. “Best card for my weekly supermarket spend?” lets cards compete.</p></div>
+</div>
+<p class="source">The experiment was too easy to show a substantial recommendation improvement.</p>
+<aside>This is the question to be most prepared for.
+
+1. Ceiling effect: our initial success criterion was a ten-point improvement in verified recommendations, but baseline was already 97.8%, so the maximum possible improvement was 100 − 97.8 = 2.2 pp.
+2. The target was always retrieved: every eligible target appeared in the top three. Moving from third to first did not add new information; the same three records were supplied for V0 and V5 in all 72 scenarios, including the negative controls.
+3. Shuffled presentation order: baseline retrieval Duo, noon, LuLu and optimized retrieval noon, Duo, LuLu were both presented to the model as LuLu → Duo → noon. The model never observes the improved rank; it can only respond to differences in the descriptions.
+4. Merchant-specific queries: if a customer asks “Which credit card should I use for LuLu purchases?” and only one card has a LuLu relationship, the target is easy. A more realistic test asks “Which credit card is best for my weekly supermarket spending?”, letting multiple products compete.
+
+Likely question: “Why didn’t the optimized version improve recommendations?”
+Answer: “The target card was already appearing in every eligible shortlist, and the baseline recommendation rate was close to 98%. The design offered very limited room for improvement.”</aside>
+</section>
